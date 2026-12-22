@@ -5,6 +5,7 @@ import { accommodations, getAccommodation } from "@/lib/accommodations";
 import { formatPrice } from "@/lib/format";
 import { buildWhatsAppUrl } from "@/lib/site-config";
 import DetailGallery from "@/components/DetailGallery";
+import TapisOrnament from "@/components/TapisOrnament";
 
 const VALID_SLUGS = accommodations.map((a) => a.slug);
 
@@ -47,8 +48,10 @@ export default async function AccommodationDetail({ params }) {
   ].join("\n");
 
   return (
-    <article className="bg-canopy pt-28">
-      <div className="container-dv pb-24">
+    <article className="relative overflow-hidden bg-canopy pt-28">
+      <TapisOrnament corner="tr" tone="brass" className="absolute right-0 top-20 h-28 w-28 opacity-[0.15] md:h-40 md:w-40" />
+      <TapisOrnament corner="bl" tone="sage" className="absolute bottom-0 left-0 h-28 w-28 opacity-[0.12] md:h-36 md:w-36" />
+      <div className="container-dv relative pb-24">
         <nav className="mb-8 flex items-center gap-2 text-xs text-ash">
           <Link href={base} className="link-quiet">
             {t.common.backToHome}

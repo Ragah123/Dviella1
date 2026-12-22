@@ -97,6 +97,7 @@ export default async function HomePage({ params }) {
         id="gallery"
         index="03"
         tone="sand"
+        ornament
         title={t.sections.galleryTitle}
         subtitle={t.sections.gallerySubtitle}
       >
@@ -108,6 +109,7 @@ export default async function HomePage({ params }) {
         id="pricing"
         index="04"
         tone="canopy-700"
+        ornament
         title={t.sections.pricingTitle}
         subtitle={t.sections.pricingSubtitle}
       >
@@ -119,6 +121,7 @@ export default async function HomePage({ params }) {
         id="availability"
         index="05"
         tone="paper"
+        ornament
         title={t.sections.availabilityTitle}
         subtitle={t.sections.availabilitySubtitle}
       >
@@ -130,6 +133,7 @@ export default async function HomePage({ params }) {
         id="testimonials"
         index="06"
         tone="canopy"
+        ornament
         title={t.sections.testimonialsTitle}
         subtitle={t.sections.testimonialsSubtitle}
       >
@@ -141,6 +145,7 @@ export default async function HomePage({ params }) {
         id="location"
         index="07"
         tone="sand"
+        ornament
         title={t.sections.locationTitle}
         subtitle={t.sections.locationSubtitle}
       >

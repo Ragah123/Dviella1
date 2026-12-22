@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getDict } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
+import TapisOrnament from "@/components/TapisOrnament";
 
 export const metadata = {
   title: "About",
@@ -53,6 +54,7 @@ export default async function AboutPage({ params }) {
           className="object-cover opacity-30"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-canopy/70 to-canopy" />
+        <TapisOrnament corner="tr" tone="brass" className="absolute right-0 top-20 h-32 w-32 opacity-25 md:h-48 md:w-48" />
         <div className="container-dv relative max-w-measure">
           <h1 className="font-display text-display-lg font-light text-bone">
             {c.title}
