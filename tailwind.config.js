@@ -7,34 +7,41 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // === "The Lampung Verandah" — tropical modernist retreat ===
-        // Ground: shadow under a canopy (deep forest charcoal-green).
+        // === Identitas visual resmi d'Viella (dari materi promosi) ===
+        // Cream latar utama · Coral aksen · Terracotta tombol · Mustard aksen
+        // Charcoal teks/logo · Olive pendukung.
+
+        // "canopy" = bidang gelap (dipakai utk footer/section inverse).
+        // Dipetakan ke charcoal hangat d'Viella + turunannya.
         canopy: {
-          DEFAULT: "#13211B", // deepest shade, page ground
-          800: "#1B2E25",
-          700: "#243C31",
-          600: "#30503F",
+          DEFAULT: "#4E4A45", // charcoal — teks/logo, ground gelap
+          800: "#423E3A",
+          700: "#38352F",
+          600: "#2E2B27",
         },
-        // Paper: warm limewash / sand (interior light).
-        limewash: "#EFE9DD", // warm paper
-        sand: "#E2D8C4", // supporting warm surface
-        // Living accent: terracotta (warm, natural, earthy).
-        // Perkiraan warna d'Viella — belum kode cat resmi.
+        // Paper hangat (cream).
+        limewash: "#FEEED4", // cream — background utama
+        sand: "#F7E3C4", // cream lebih pekat utk bidang pendukung
+        // Aksen utama/tombol: terracotta + coral + mustard.
         sage: {
-          DEFAULT: "#C8753D", // primary accent — terracotta
-          dark: "#B85C2B", // burnt orange
-          light: "#E69A5B", // soft orange
+          DEFAULT: "#F47755", // coral orange — aksen utama
+          dark: "#9B3618", // terracotta/brick — tombol & hover
+          light: "#F8C55C", // mustard — highlight
         },
-        // Hairline only, never a field: aged brass.
-        brass: "#B07A3A",
-        // Warm interior glow for inverted/warm sections.
-        clay: "#E69A5B",
-        // Text roles on dark ground.
-        bone: "#F3EEE3", // primary text on dark
-        ash: "#B6B09E", // secondary text on dark (tinted, not gray)
-        // Text roles on paper.
-        ink: "#1A251E", // primary text on paper
-        olivegray: "#5E6555", // secondary text on paper (tinted)
+        // Hairline & ornamen.
+        brass: "#9B3618", // terracotta brick
+        // Glow hangat (mustard).
+        clay: "#F8C55C",
+        // Koral & terracotta sebagai nama eksplisit (untuk kejelasan).
+        coral: "#F47755",
+        terracotta: "#9B3618",
+        mustard: "#F8C55C",
+        // Teks di atas ground gelap (charcoal).
+        bone: "#FEEED4", // cream text on dark
+        ash: "#C9BFA8", // secondary on dark (tinted warm)
+        // Teks di atas cream.
+        ink: "#4E4A45", // charcoal — teks utama
+        olivegray: "#666233", // olive green — teks sekunder/pendukung
       },
       fontFamily: {
         display: ["Spectral", "Georgia", "serif"],

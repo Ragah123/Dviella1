@@ -44,9 +44,10 @@
 }
 
 :root {
-  --canopy: #13211b;
-  --limewash: #efe9dd;
-  --sage: #c8753d;
+  --cream: #feeed4;
+  --charcoal: #4e4a45;
+  --coral: #f47755;
+  --terracotta: #9b3618;
 }
 
 html {
@@ -54,8 +55,8 @@ html {
 }
 
 body {
-  background-color: var(--canopy);
-  color: #f3eee3;
+  background-color: var(--cream);
+  color: var(--charcoal);
   font-family: "Figtree", system-ui, sans-serif;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
@@ -64,29 +65,29 @@ body {
 
 /* ---- Browser surfaces themed from the palette (craft floor) ---- */
 ::selection {
-  background: #c8753d;
-  color: #13211b;
+  background: #f47755;
+  color: #feeed4;
 }
 ::-webkit-scrollbar {
   width: 11px;
 }
 ::-webkit-scrollbar-track {
-  background: #13211b;
+  background: #f7e3c4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #30503f;
+  background: #9b3618;
   border-radius: 999px;
-  border: 2px solid #13211b;
+  border: 2px solid #f7e3c4;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c8753d;
+  background: #f47755;
 }
 * {
-  scrollbar-color: #30503f #13211b;
+  scrollbar-color: #9b3618 #f7e3c4;
 }
 
 :focus-visible {
-  outline: 2px solid #c8753d;
+  outline: 2px solid #9b3618;
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -130,19 +131,20 @@ body {
   .btn {
     @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-medium transition-all duration-500;
   }
+  /* Primary booking action = terracotta, cream text. */
   .btn-sage {
-    @apply btn bg-sage text-canopy hover:bg-sage-light;
+    @apply btn bg-terracotta text-[#FEEED4] hover:bg-coral;
   }
   .btn-bone {
-    @apply btn bg-bone text-canopy hover:bg-white;
+    @apply btn bg-bone text-ink hover:bg-white;
   }
   /* Outline on dark ground */
   .btn-line {
-    @apply btn border border-bone/25 text-bone hover:border-sage hover:text-sage;
+    @apply btn border border-bone/30 text-bone hover:border-coral hover:text-coral;
   }
   /* Outline on paper ground */
   .btn-line-ink {
-    @apply btn border border-ink/25 text-ink hover:border-sage-dark hover:text-sage-dark;
+    @apply btn border border-ink/25 text-ink hover:border-terracotta hover:text-terracotta;
   }
 
   .hairline {
