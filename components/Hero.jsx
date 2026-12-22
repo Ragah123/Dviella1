@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getDict } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
+import TapisOrnament from "@/components/TapisOrnament";
 
 export default function Hero({ locale }) {
   const t = getDict(locale);
@@ -22,6 +23,10 @@ export default function Hero({ locale }) {
       {/* Canopy-to-interior gradient: dark at top, warm glow low */}
       <div className="absolute inset-0 bg-gradient-to-b from-canopy via-canopy/55 to-canopy" />
       <div className="absolute inset-0 bg-gradient-to-tr from-canopy via-transparent to-clay/15" />
+
+      {/* Tapis Lampung corner accent */}
+      <TapisOrnament corner="tr" tone="brass" className="absolute right-0 top-0 h-40 w-40 opacity-25 md:h-56 md:w-56" />
+      <TapisOrnament corner="bl" tone="sage" className="absolute bottom-0 left-0 h-32 w-32 opacity-20 md:h-44 md:w-44" />
 
       <div className="container-dv relative z-10 flex min-h-[100svh] flex-col justify-end pb-16 pt-32">
         {/* Top line: name + location, small */}

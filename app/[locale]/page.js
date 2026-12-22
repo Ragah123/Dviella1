@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getDict } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
 import { getVilla, getHotels } from "@/lib/accommodations";
+import TapisOrnament from "@/components/TapisOrnament";
 import Hero from "@/components/Hero";
 import Section from "@/components/Section";
 import AccommodationCard from "@/components/AccommodationCard";
@@ -62,6 +63,7 @@ export default async function HomePage({ params }) {
         id="villa"
         index="01"
         tone="paper"
+        ornament
         title={t.sections.villaTitle}
         subtitle={t.sections.villaSubtitle}
       >
@@ -79,6 +81,7 @@ export default async function HomePage({ params }) {
         id="hotel"
         index="02"
         tone="canopy"
+        ornament
         title={t.sections.hotelTitle}
         subtitle={t.sections.hotelSubtitle}
       >
@@ -147,6 +150,8 @@ export default async function HomePage({ params }) {
       {/* Close — warm interior light */}
       <section className="relative overflow-hidden bg-canopy py-28 text-center">
         <div className="absolute inset-0 bg-gradient-to-b from-canopy via-canopy-800 to-canopy" />
+        <TapisOrnament corner="bl" tone="brass" className="absolute bottom-0 left-0 h-28 w-28 opacity-25 md:h-40 md:w-40" />
+        <TapisOrnament corner="br" tone="brass" className="absolute bottom-0 right-0 h-28 w-28 opacity-25 md:h-40 md:w-40" />
         <div className="container-dv relative">
           <p className="font-display text-base italic text-clay">
             {siteConfig.tagline[locale]}

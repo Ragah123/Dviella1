@@ -27,6 +27,8 @@ const TONES = {
   },
 };
 
+import TapisOrnament from "@/components/TapisOrnament";
+
 export default function Section({
   id,
   index,
@@ -34,12 +36,26 @@ export default function Section({
   subtitle,
   children,
   tone = "canopy",
+  ornament = false, // show a subtle tapis corner accent
 }) {
   const c = TONES[tone] || TONES.canopy;
+  const isPaper = tone === "paper" || tone === "sand";
 
   return (
-    <section id={id} className={`scroll-mt-20 py-24 md:py-32 ${c.wrap}`}>
-      <div className="container-dv">
+    <section
+      id={id}
+      className={`relative scroll-mt-20 overflow-hidden py-24 md:py-32 ${c.wrap}`}
+    >
+      {ornament && (
+        <TapisOrnament
+          corner="tr"
+          tone={isPaper ? "sage" : "brass"}
+          className={`absolute right-0 top-0 h-28 w-28 md:h-40 md:w-40 ${
+            isPaper ? "opacity-[0.18]" : "opacity-20"
+          }`}
+        />
+      )}
+      <div className="container-dv relative">
         {title && (
           <header className="mb-14 max-w-3xl">
             {/* Heading leads; the index rides beside it, not as a kicker above. */}
