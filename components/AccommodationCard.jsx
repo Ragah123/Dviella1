@@ -31,7 +31,7 @@ export default function AccommodationCard({ acc, locale, large = false }) {
         {acc.pool && (
           <span className="absolute left-5 top-5 inline-flex items-center gap-2 bg-sage px-3 py-1.5 text-[0.65rem] font-semibold uppercase tracking-caps text-canopy">
             <PoolMark />
-            {t.poolNote}
+            {acc.poolLabel ? acc.poolLabel[locale] : t.poolNote}
           </span>
         )}
 

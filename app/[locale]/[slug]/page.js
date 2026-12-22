@@ -72,7 +72,7 @@ export default async function AccommodationDetail({ params }) {
                 </span>
                 {acc.pool && (
                   <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-caps text-clay">
-                    {t.poolNote}
+                    {acc.poolLabel ? acc.poolLabel[locale] : t.poolNote}
                   </span>
                 )}
               </div>
