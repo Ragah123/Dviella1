@@ -8,7 +8,8 @@ const repo = "Dviella1";
 
 const nextConfig = {
   reactStrictMode: true,
-  output: "export", // static export untuk GitHub Pages
+  // Export statis hanya saat produksi; dev tetap normal agar bisa di-debug.
+  output: isProd ? "export" : undefined,
   trailingSlash: true, // hasilkan /path/index.html agar rapi di Pages
   basePath: isProd ? `/${repo}` : "",
   assetPrefix: isProd ? `/${repo}/` : "",
