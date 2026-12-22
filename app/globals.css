@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-cormorant: "Cormorant Garamond";
+  --font-inter: "Inter";
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f8f6f1; /* ivory */
+  color: #292929; /* charcoal */
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@layer components {
+  .container-dv {
+    @apply mx-auto w-full max-w-6xl px-6 md:px-8;
+  }
+
+  .heading {
+    font-family: var(--font-cormorant), Georgia, serif;
+    @apply font-light tracking-tight;
+  }
+
+  .eyebrow {
+    @apply text-xs uppercase tracking-wider2 text-champagne font-medium;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-medium transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply btn bg-charcoal text-ivory hover:bg-champagne;
+  }
+
+  .btn-gold {
+    @apply btn bg-champagne text-white hover:bg-charcoal;
+  }
+
+  .btn-outline {
+    @apply btn border border-charcoal/30 text-charcoal hover:border-champagne hover:text-champagne;
+  }
+
+  .card {
+    @apply rounded-2xl bg-warm-white border border-sand-beige/60 overflow-hidden transition-all duration-500 hover:shadow-xl hover:shadow-charcoal/5;
+  }
+
+  .link-underline {
+    @apply relative after:absolute after:left-0 after:-bottom-0.5 after:h-px after:w-0 after:bg-champagne after:transition-all after:duration-300 hover:after:w-full;
+  }
+}
+
+/* Scrollbar halus */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f8f6f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #e8dfd1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b89b72;
+}
