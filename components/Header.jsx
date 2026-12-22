@@ -28,6 +28,7 @@ export default function Header({ locale }) {
     { href: `${base}#gallery`, label: t.nav.gallery },
     { href: `${base}#pricing`, label: t.nav.pricing },
     { href: `${base}#availability`, label: t.nav.availability },
+    { href: `${base}/rules`, label: t.rulesPage.nav },
     { href: `${base}#location`, label: t.nav.location },
   ];
 

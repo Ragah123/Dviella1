@@ -92,6 +92,26 @@ export default async function HomePage({ params }) {
         </div>
       </Section>
 
+      {/* Shared facilities — brand feature band */}
+      <section className="bg-terracotta py-20 text-limewash">
+        <div className="container-dv">
+          <h2 className="font-display text-display font-light">
+            {t.shared.title}
+          </h2>
+          <p className="mt-3 text-limewash/80">{t.shared.subtitle}</p>
+          <ul className="mt-10 grid grid-cols-2 gap-px bg-limewash/20 md:grid-cols-5">
+            {t.shared.items.map((item) => (
+              <li
+                key={item}
+                className="bg-terracotta px-5 py-8 text-center font-display text-lg"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Gallery — paper */}
       <Section
         id="gallery"

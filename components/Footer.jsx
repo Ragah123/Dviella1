@@ -12,6 +12,7 @@ export default function Footer({ locale }) {
     { href: `${base}#hotel`, label: t.nav.hotel },
     { href: `${base}#gallery`, label: t.nav.gallery },
     { href: `${base}#pricing`, label: t.nav.pricing },
+    { href: `${base}/rules`, label: t.rulesPage.nav },
     { href: `${base}/reservation`, label: t.nav.reservation },
   ];
 
