@@ -1,26 +1,63 @@
-export default function Section({ id, eyebrow, title, subtitle, children, tone = "ivory" }) {
-  const bg =
-    tone === "beige"
-      ? "bg-sand-beige/30"
-      : tone === "white"
-      ? "bg-warm-white"
-      : "bg-ivory";
+// Grounds alternate between canopy (dark shade) and limewash (warm paper),
+// following the hero's descent from canopy shadow into interior light.
+const TONES = {
+  canopy: {
+    wrap: "bg-canopy text-bone",
+    heading: "text-bone",
+    sub: "text-ash",
+    rule: "bg-bone/15",
+  },
+  "canopy-700": {
+    wrap: "bg-canopy-700 text-bone",
+    heading: "text-bone",
+    sub: "text-ash",
+    rule: "bg-bone/15",
+  },
+  paper: {
+    wrap: "bg-limewash text-ink",
+    heading: "text-ink",
+    sub: "text-olivegray",
+    rule: "bg-ink/15",
+  },
+  sand: {
+    wrap: "bg-sand text-ink",
+    heading: "text-ink",
+    sub: "text-olivegray",
+    rule: "bg-ink/15",
+  },
+};
+
+export default function Section({
+  id,
+  index,
+  title,
+  subtitle,
+  children,
+  tone = "canopy",
+}) {
+  const c = TONES[tone] || TONES.canopy;
 
   return (
-    <section id={id} className={`scroll-mt-24 py-20 md:py-28 ${bg}`}>
+    <section id={id} className={`scroll-mt-20 py-24 md:py-32 ${c.wrap}`}>
       <div className="container-dv">
-        {(eyebrow || title) && (
-          <div className="mb-12 max-w-2xl">
-            {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
-            {title && (
-              <h2 className="heading text-4xl md:text-5xl leading-tight">
+        {title && (
+          <header className="mb-14 max-w-3xl">
+            {/* Heading leads; the index rides beside it, not as a kicker above. */}
+            <div className="flex items-baseline gap-5">
+              {index && (
+                <span className="font-display text-sm text-sage">{index}</span>
+              )}
+              <h2 className={`font-display text-display font-light ${c.heading}`}>
                 {title}
               </h2>
-            )}
+            </div>
             {subtitle && (
-              <p className="mt-4 text-base text-soft-gray">{subtitle}</p>
+              <p className={`mt-5 measure text-lg leading-relaxed ${c.sub}`}>
+                {subtitle}
+              </p>
             )}
-          </div>
+            <span className={`mt-8 block h-px w-full ${c.rule}`} />
+          </header>
         )}
         {children}
       </div>

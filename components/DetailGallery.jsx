@@ -11,7 +11,7 @@ export default function DetailGallery({ images, name }) {
     <div>
       <button
         onClick={() => setLightbox(true)}
-        className="relative block aspect-[16/10] w-full overflow-hidden rounded-2xl"
+        className="relative block aspect-[16/10] w-full overflow-hidden"
       >
         <Image
           src={images[active]}
@@ -21,15 +21,16 @@ export default function DetailGallery({ images, name }) {
           sizes="(max-width: 1024px) 100vw, 66vw"
           className="object-cover"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-canopy/40 to-transparent" />
       </button>
 
-      <div className="mt-4 grid grid-cols-4 gap-3">
+      <div className="mt-3 grid grid-cols-4 gap-3">
         {images.map((src, i) => (
           <button
             key={src}
             onClick={() => setActive(i)}
-            className={`relative aspect-square overflow-hidden rounded-lg border-2 transition-colors ${
-              active === i ? "border-champagne" : "border-transparent"
+            className={`relative aspect-square overflow-hidden transition-opacity ${
+              active === i ? "ring-2 ring-sage" : "opacity-60 hover:opacity-100"
             }`}
           >
             <Image
@@ -46,24 +47,26 @@ export default function DetailGallery({ images, name }) {
 
       {lightbox && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-charcoal/90 p-6 animate-fade-in"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-canopy/95 p-6 animate-[reveal_0.4s_ease-out]"
           onClick={() => setLightbox(false)}
           role="dialog"
           aria-modal="true"
         >
           <button
-            className="absolute right-6 top-6 text-3xl font-light text-ivory"
+            className="absolute right-6 top-6 text-bone transition-colors hover:text-sage"
             onClick={() => setLightbox(false)}
             aria-label="Close"
           >
-            ×
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
           </button>
           <Image
             src={images[active]}
             alt={`${name} ${active + 1}`}
             width={1600}
             height={1000}
-            className="max-h-[85vh] w-auto rounded-lg object-contain"
+            className="max-h-[85vh] w-auto object-contain"
             onClick={(e) => e.stopPropagation()}
           />
         </div>

@@ -6,7 +6,6 @@ import { formatPrice } from "@/lib/format";
 import { buildWhatsAppUrl } from "@/lib/site-config";
 import DetailGallery from "@/components/DetailGallery";
 
-// Daftar slug yang valid sebagai halaman akomodasi.
 const VALID_SLUGS = accommodations.map((a) => a.slug);
 
 export function generateStaticParams() {
@@ -29,15 +28,13 @@ export async function generateMetadata({ params }) {
 
 export default async function AccommodationDetail({ params }) {
   const { locale, slug } = await params;
-
-  // Hanya tangani slug akomodasi yang valid; sisanya 404.
   if (!VALID_SLUGS.includes(slug)) notFound();
 
   const acc = getAccommodation(slug);
   const t = getDict(locale);
   const base = `/${locale}`;
 
-  // Pesan WhatsApp dengan nama akomodasi (PRD bagian 6).
+  // WhatsApp message carries the accommodation name (PRD section 6).
   const waMessage = [
     t.reservation.msgGreeting,
     `${t.reservation.msgNameLabel}: `,
@@ -50,103 +47,109 @@ export default async function AccommodationDetail({ params }) {
   ].join("\n");
 
   return (
-    <article className="pt-28">
-      <div className="container-dv pb-16">
-        <nav className="mb-6 text-xs text-soft-gray">
-          <Link href={base} className="link-underline">
+    <article className="bg-canopy pt-28">
+      <div className="container-dv pb-24">
+        <nav className="mb-8 flex items-center gap-2 text-xs text-ash">
+          <Link href={base} className="link-quiet">
             {t.common.backToHome}
           </Link>
-          <span className="mx-2">/</span>
-          <span className="text-charcoal">{acc.name}</span>
+          <span className="text-bone/30">/</span>
+          <span className="text-bone">{acc.name}</span>
         </nav>
 
-        <div className="grid gap-12 lg:grid-cols-[1.6fr_1fr]">
-          {/* Kiri: galeri + deskripsi */}
+        <div className="grid gap-14 lg:grid-cols-[1.6fr_1fr]">
+          {/* Left: gallery + description */}
           <div>
             <DetailGallery images={acc.images} name={acc.name} />
 
-            <div className="mt-10">
-              <p className="eyebrow mb-2">
-                {acc.type === "villa" ? t.nav.villa : t.nav.hotel}
-              </p>
-              <h1 className="heading text-4xl md:text-5xl">{acc.name}</h1>
-              {acc.pool && (
-                <span className="mt-3 inline-block rounded-full bg-champagne/15 px-4 py-1 text-sm text-champagne">
-                  {t.poolNote}
+            <div className="mt-12">
+              <div className="flex items-baseline gap-4">
+                <span className="caps-label">
+                  {acc.type === "villa" ? t.nav.villa : t.nav.hotel}
                 </span>
-              )}
-              <p className="mt-5 text-base leading-relaxed text-charcoal/85">
+                {acc.pool && (
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-caps text-clay">
+                    {t.poolNote}
+                  </span>
+                )}
+              </div>
+              <h1 className="mt-2 font-display text-display font-light text-bone">
+                {acc.name}
+              </h1>
+              <p className="mt-6 measure text-lg leading-relaxed text-ash">
                 {acc.description[locale]}
               </p>
             </div>
 
-            {/* Fasilitas */}
-            <div className="mt-10">
-              <h2 className="heading text-2xl">{t.common.facilities}</h2>
-              <ul className="mt-4 grid grid-cols-2 gap-3 text-sm text-charcoal/80">
+            {/* Facilities */}
+            <div className="mt-12 border-t border-bone/15 pt-10">
+              <h2 className="font-display text-2xl font-light text-bone">
+                {t.common.facilities}
+              </h2>
+              <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
                 {acc.facilities[locale].map((f) => (
-                  <li key={f} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-champagne" />
+                  <li key={f} className="flex items-center gap-3 text-sm text-ash">
+                    <span className="h-1 w-5 bg-sage" />
                     {f}
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Aturan */}
-            <div className="mt-10">
-              <h2 className="heading text-2xl">{t.common.rules}</h2>
-              <ul className="mt-4 space-y-2 text-sm text-soft-gray">
+            {/* Rules */}
+            <div className="mt-10 border-t border-bone/15 pt-10">
+              <h2 className="font-display text-2xl font-light text-bone">
+                {t.common.rules}
+              </h2>
+              <ul className="mt-5 space-y-3 text-sm text-ash">
                 {acc.rules[locale].map((r) => (
-                  <li key={r}>• {r}</li>
+                  <li key={r} className="flex gap-3">
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brass" />
+                    {r}
+                  </li>
                 ))}
               </ul>
             </div>
           </div>
 
-          {/* Kanan: panel harga & reservasi (sticky) */}
-          <aside className="lg:sticky lg:top-28 h-fit">
-            <div className="rounded-2xl border border-sand-beige bg-warm-white p-7">
-              <p className="text-xs text-soft-gray">{t.common.from}</p>
-              <p className="heading text-3xl text-champagne">
+          {/* Right: price & reservation panel (sticky) */}
+          <aside className="h-fit lg:sticky lg:top-28">
+            <div className="bg-limewash p-8 text-ink">
+              <p className="text-[0.65rem] uppercase tracking-caps text-olivegray">
+                {t.common.from}
+              </p>
+              <p className="font-display text-4xl font-light text-sage-dark">
                 {formatPrice(acc.pricing.weekday, locale)}
-                <span className="text-sm text-soft-gray">
-                  {" "}
-                  {t.common.perNight}
-                </span>
+                <span className="text-sm text-olivegray"> {t.common.perNight}</span>
               </p>
 
-              <dl className="mt-5 space-y-2 border-t border-sand-beige/60 pt-5 text-sm">
-                <div className="flex justify-between">
-                  <dt className="text-soft-gray">{t.pricing.weekday}</dt>
-                  <dd>{formatPrice(acc.pricing.weekday, locale)}</dd>
-                </div>
-                <div className="flex justify-between">
-                  <dt className="text-soft-gray">{t.pricing.weekend}</dt>
-                  <dd>{formatPrice(acc.pricing.weekend, locale)}</dd>
-                </div>
-                <div className="flex justify-between">
-                  <dt className="text-soft-gray">{t.pricing.holiday}</dt>
-                  <dd>{formatPrice(acc.pricing.holiday, locale)}</dd>
-                </div>
+              <dl className="mt-6 space-y-2.5 border-t border-ink/15 pt-6 text-sm">
+                {[
+                  ["weekday", t.pricing.weekday],
+                  ["weekend", t.pricing.weekend],
+                  ["holiday", t.pricing.holiday],
+                ].map(([k, label]) => (
+                  <div key={k} className="flex justify-between">
+                    <dt className="text-olivegray">{label}</dt>
+                    <dd className="font-medium">{formatPrice(acc.pricing[k], locale)}</dd>
+                  </div>
+                ))}
               </dl>
 
-              <div className="mt-5 border-t border-sand-beige/60 pt-5 text-sm">
+              <div className="mt-6 border-t border-ink/15 pt-6 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-soft-gray">{t.common.capacity}</span>
-                  <span>
-                    {acc.capacity} {t.common.guests}
-                  </span>
+                  <span className="text-olivegray">{t.common.capacity}</span>
+                  <span>{acc.capacity} {t.common.guests}</span>
                 </div>
-                <div className="mt-2 flex justify-between">
-                  <span className="text-soft-gray">{t.common.bedrooms}</span>
+                <div className="mt-2.5 flex justify-between">
+                  <span className="text-olivegray">{t.common.bedrooms}</span>
                   <span>{acc.bedrooms}</span>
                 </div>
               </div>
 
               <Link
                 href={`${base}/reservation?accommodation=${acc.slug}`}
-                className="btn-primary mt-6 w-full"
+                className="btn-sage mt-7 w-full"
               >
                 {t.common.checkAvailability}
               </Link>
@@ -154,12 +157,12 @@ export default async function AccommodationDetail({ params }) {
                 href={buildWhatsAppUrl(waMessage)}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-gold mt-3 w-full"
+                className="btn-line-ink mt-3 w-full"
               >
                 {t.common.reserveWhatsapp}
               </a>
 
-              <p className="mt-4 text-center text-xs italic text-soft-gray">
+              <p className="mt-5 text-center text-xs italic text-olivegray">
                 {t.common.toBeConfirmed}
               </p>
             </div>

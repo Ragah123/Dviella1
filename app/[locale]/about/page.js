@@ -1,11 +1,12 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getDict } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata = {
   title: "About",
   description:
-    "Profil dan cerita DVIELLA — penginapan luxury minimalist di Kemiling, Bandar Lampung.",
+    "Profil dan cerita DVIELLA — penginapan tenang di Kemiling, Bandar Lampung.",
 };
 
 export default async function AboutPage({ params }) {
@@ -16,9 +17,9 @@ export default async function AboutPage({ params }) {
   const content = {
     id: {
       title: "Tentang DVIELLA",
-      lead: "Penginapan dengan filosofi luxury minimalist di Kemiling, Bandar Lampung.",
+      lead: "Sebuah peristirahatan yang tenang di Kemiling, Bandar Lampung.",
       paras: [
-        "DVIELLA hadir untuk mereka yang mencari ketenangan tanpa kehilangan kenyamanan. Kami memadukan desain minimalis yang hangat dengan ruang yang lapang, privasi, dan perhatian pada detail.",
+        "DVIELLA hadir untuk mereka yang mencari ketenangan tanpa kehilangan kenyamanan. Ruang yang lapang, privasi penuh, dan perhatian pada detail, di antara cahaya hangat dan dedaunan.",
         "Kami menyediakan Villa pribadi serta dua pilihan akomodasi hotel: Kirana, yang memiliki pool kecil, dan Tedja Family Room yang dirancang untuk keluarga.",
         "Setiap akomodasi dirawat agar tamu merasa seperti di rumah sendiri. Reservasi dilakukan secara personal melalui WhatsApp agar kami dapat memastikan ketersediaan dan kebutuhan Anda.",
       ],
@@ -26,9 +27,9 @@ export default async function AboutPage({ params }) {
     },
     en: {
       title: "About DVIELLA",
-      lead: "A luxury minimalist retreat in Kemiling, Bandar Lampung.",
+      lead: "A quiet retreat in Kemiling, Bandar Lampung.",
       paras: [
-        "DVIELLA is made for those seeking calm without giving up comfort. We blend a warm minimalist design with spacious living, privacy, and attention to detail.",
+        "DVIELLA is made for those seeking calm without giving up comfort. Spacious living, full privacy, and attention to detail, among warm light and foliage.",
         "We offer a private Villa and two hotel options: Kirana, featuring a small pool, and Tedja Family Room, designed for families.",
         "Every accommodation is cared for so guests feel at home. Reservations are handled personally via WhatsApp so we can confirm availability and your needs.",
       ],
@@ -39,33 +40,49 @@ export default async function AboutPage({ params }) {
   const c = content[locale] || content.id;
 
   return (
-    <article className="pt-32">
-      <div className="container-dv max-w-3xl pb-16">
-        <p className="eyebrow mb-3">{t.homeAbout.eyebrow}</p>
-        <h1 className="heading text-5xl leading-tight md:text-6xl">
-          {c.title}
-        </h1>
-        <p className="mt-5 text-lg text-soft-gray">{c.lead}</p>
+    <article className="bg-canopy">
+      {/* Opening band */}
+      <div className="relative overflow-hidden pt-40 pb-20">
+        <Image
+          src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=2000&q=80"
+          alt=""
+          aria-hidden="true"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-canopy/70 to-canopy" />
+        <div className="container-dv relative max-w-measure">
+          <h1 className="font-display text-display-lg font-light text-bone">
+            {c.title}
+          </h1>
+          <p className="mt-6 font-display text-2xl font-light italic text-clay">
+            {c.lead}
+          </p>
+        </div>
+      </div>
 
-        <div className="mt-10 space-y-6 text-base leading-relaxed text-charcoal/85">
+      <div className="container-dv max-w-measure pb-24">
+        <div className="space-y-7 text-lg leading-relaxed text-ash">
           {c.paras.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>
 
-        <p className="mt-10 rounded-xl bg-sand-beige/40 p-5 text-sm italic text-soft-gray">
+        <p className="mt-12 border-l-2 border-sage/50 bg-canopy-700 p-6 text-sm italic text-ash">
           {c.note}
         </p>
 
-        <p className="mt-10 heading text-2xl text-champagne">
+        <p className="mt-12 font-display text-3xl font-light text-bone">
           {siteConfig.tagline[locale]}
         </p>
 
-        <div className="mt-10 flex gap-4">
-          <Link href={base} className="btn-outline">
+        <div className="mt-10 flex flex-wrap gap-4">
+          <Link href={base} className="btn-line">
             {t.common.backToHome}
           </Link>
-          <Link href={`${base}/reservation`} className="btn-primary">
+          <Link href={`${base}/reservation`} className="btn-sage">
             {t.nav.reservation}
           </Link>
         </div>

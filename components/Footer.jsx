@@ -8,7 +8,6 @@ export default function Footer({ locale }) {
   const year = new Date().getFullYear();
 
   const links = [
-    { href: `${base}#about`, label: t.nav.about },
     { href: `${base}#villa`, label: t.nav.villa },
     { href: `${base}#hotel`, label: t.nav.hotel },
     { href: `${base}#gallery`, label: t.nav.gallery },
@@ -17,26 +16,26 @@ export default function Footer({ locale }) {
   ];
 
   return (
-    <footer className="mt-24 border-t border-sand-beige bg-warm-white">
-      <div className="container-dv grid gap-10 py-14 md:grid-cols-3">
+    <footer className="border-t border-bone/10 bg-canopy text-bone">
+      <div className="container-dv grid gap-12 py-20 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <div className="heading text-2xl tracking-wider2">
+          <div className="font-display text-3xl font-light">
             {siteConfig.brand}
           </div>
-          <p className="mt-3 max-w-xs text-sm text-soft-gray">
-            {t.hero.subtitle}
-          </p>
-          <p className="mt-4 text-xs italic text-champagne">
+          <p className="mt-4 font-display text-base italic text-clay">
             {siteConfig.tagline[locale]}
+          </p>
+          <p className="mt-6 max-w-xs text-sm leading-relaxed text-ash">
+            {t.footer.note}
           </p>
         </div>
 
         <div>
-          <h3 className="eyebrow mb-4">{t.footer.quickLinks}</h3>
-          <ul className="space-y-2 text-sm text-charcoal/80">
+          <h3 className="caps-label">{t.footer.quickLinks}</h3>
+          <ul className="mt-5 space-y-3 text-sm text-bone/80">
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="link-underline">
+                <Link href={l.href} className="link-quiet">
                   {l.label}
                 </Link>
               </li>
@@ -45,30 +44,19 @@ export default function Footer({ locale }) {
         </div>
 
         <div>
-          <h3 className="eyebrow mb-4">{t.footer.contact}</h3>
-          <p className="text-sm text-charcoal/80">
+          <h3 className="caps-label">{t.footer.contact}</h3>
+          <p className="mt-5 text-sm leading-relaxed text-bone/80">
             {siteConfig.address[locale]}
           </p>
-          <p className="mt-3 text-xs text-soft-gray">{t.footer.note}</p>
           {(siteConfig.social.instagram || siteConfig.social.facebook) && (
-            <div className="mt-4 flex gap-4 text-sm">
+            <div className="mt-5 flex gap-5 text-sm">
               {siteConfig.social.instagram && (
-                <a
-                  href={siteConfig.social.instagram}
-                  className="link-underline"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a href={siteConfig.social.instagram} className="link-quiet" target="_blank" rel="noreferrer">
                   Instagram
                 </a>
               )}
               {siteConfig.social.facebook && (
-                <a
-                  href={siteConfig.social.facebook}
-                  className="link-underline"
-                  target="_blank"
-                  rel="noreferrer"
-                >
+                <a href={siteConfig.social.facebook} className="link-quiet" target="_blank" rel="noreferrer">
                   Facebook
                 </a>
               )}
@@ -77,8 +65,8 @@ export default function Footer({ locale }) {
         </div>
       </div>
 
-      <div className="border-t border-sand-beige/60">
-        <div className="container-dv py-5 text-center text-xs text-soft-gray">
+      <div className="border-t border-bone/10">
+        <div className="container-dv py-6 text-center text-xs text-ash">
           © {year} {siteConfig.brand}. {t.footer.rights}
         </div>
       </div>

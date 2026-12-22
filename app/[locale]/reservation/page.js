@@ -13,17 +13,14 @@ export default async function ReservationPage({ params }) {
   const t = getDict(locale);
 
   return (
-    <section className="pt-32">
-      <div className="container-dv max-w-5xl pb-16">
-        <p className="eyebrow mb-3">{t.nav.reservation}</p>
-        <h1 className="heading text-5xl leading-tight md:text-6xl">
+    <section className="bg-canopy pt-36">
+      <div className="container-dv max-w-5xl pb-24">
+        <h1 className="font-display text-display-lg font-light text-bone">
           {t.reservation.title}
         </h1>
-        <p className="mt-4 max-w-xl text-base text-soft-gray">
-          {t.reservation.subtitle}
-        </p>
+        <p className="mt-5 measure text-lg text-ash">{t.reservation.subtitle}</p>
 
-        <div className="mt-12">
+        <div className="mt-14">
           <Suspense fallback={null}>
             <ReservationForm locale={locale} />
           </Suspense>

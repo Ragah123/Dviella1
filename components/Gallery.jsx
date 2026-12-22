@@ -29,15 +29,15 @@ export default function Gallery({ locale }) {
 
   return (
     <div>
-      <div className="mb-8 flex flex-wrap gap-2">
+      <div className="mb-10 flex flex-wrap gap-3">
         {categories.map((c) => (
           <button
             key={c.key}
             onClick={() => setFilter(c.key)}
-            className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+            className={`px-4 py-2 text-xs font-semibold uppercase tracking-caps transition-colors ${
               filter === c.key
-                ? "bg-charcoal text-ivory"
-                : "border border-sand-beige text-charcoal/70 hover:border-champagne hover:text-champagne"
+                ? "bg-ink text-limewash"
+                : "border border-ink/20 text-olivegray hover:border-sage-dark hover:text-sage-dark"
             }`}
           >
             {c.label}
@@ -50,7 +50,7 @@ export default function Gallery({ locale }) {
           <button
             key={`${img.src}-${i}`}
             onClick={() => setLightbox(img)}
-            className="group relative block w-full overflow-hidden rounded-xl"
+            className="group relative block w-full overflow-hidden"
           >
             <Image
               src={img.src}
@@ -60,31 +60,33 @@ export default function Gallery({ locale }) {
               loading="lazy"
               className="h-auto w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <span className="absolute inset-0 bg-charcoal/0 transition-colors group-hover:bg-charcoal/10" />
+            <span className="absolute inset-0 bg-canopy/0 transition-colors duration-500 group-hover:bg-canopy/20" />
           </button>
         ))}
       </div>
 
       {lightbox && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-charcoal/90 p-6 animate-fade-in"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-canopy/95 p-6 animate-[reveal_0.4s_ease-out]"
           onClick={() => setLightbox(null)}
           role="dialog"
           aria-modal="true"
         >
           <button
-            className="absolute right-6 top-6 text-3xl font-light text-ivory"
+            className="absolute right-6 top-6 text-bone transition-colors hover:text-sage"
             aria-label={t.common.close}
             onClick={() => setLightbox(null)}
           >
-            ×
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
           </button>
           <Image
             src={lightbox.src}
             alt={lightbox.alt}
             width={1400}
             height={1000}
-            className="max-h-[85vh] w-auto rounded-lg object-contain"
+            className="max-h-[85vh] w-auto object-contain"
             onClick={(e) => e.stopPropagation()}
           />
         </div>

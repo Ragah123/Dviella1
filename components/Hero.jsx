@@ -8,40 +8,50 @@ export default function Hero({ locale }) {
   const base = `/${locale}`;
 
   return (
-    <section className="relative flex min-h-[100svh] items-center overflow-hidden">
+    <section className="relative min-h-[100svh] overflow-hidden bg-canopy">
+      {/* Shaded verandah: dark foliage looking toward warm interior light */}
       <Image
-        src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=2000&q=80"
-        alt="DVIELLA"
+        src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=2200&q=80"
+        alt=""
+        aria-hidden="true"
         fill
         priority
         sizes="100vw"
-        className="object-cover"
+        className="object-cover opacity-70"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/30 to-charcoal/40" />
+      {/* Canopy-to-interior gradient: dark at top, warm glow low */}
+      <div className="absolute inset-0 bg-gradient-to-b from-canopy via-canopy/55 to-canopy" />
+      <div className="absolute inset-0 bg-gradient-to-tr from-canopy via-transparent to-clay/15" />
 
-      <div className="container-dv relative z-10 text-ivory">
-        <div className="max-w-2xl animate-fade-up">
-          <p className="eyebrow text-champagne/90">{t.hero.subtitle}</p>
-          <h1 className="heading mt-4 text-5xl leading-[1.05] md:text-7xl">
+      <div className="container-dv relative z-10 flex min-h-[100svh] flex-col justify-end pb-16 pt-32">
+        {/* Top line: name + location, small */}
+        <div className="absolute left-6 right-6 top-28 flex items-center justify-between md:left-10 md:right-10">
+          <span className="caps-label">{t.hero.subtitle}</span>
+        </div>
+
+        <div className="max-w-4xl animate-rise">
+          <h1 className="font-display text-display-lg font-light text-bone">
             {siteConfig.brand}
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/90 md:text-lg">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ash md:text-xl">
             {t.hero.description}
           </p>
-          <div className="mt-9 flex flex-wrap gap-4">
-            <Link href={`${base}/reservation`} className="btn-gold">
+
+          <div className="mt-10 flex flex-wrap items-center gap-5">
+            <Link href={`${base}/reservation`} className="btn-sage">
               {t.hero.cta}
             </Link>
-            <Link
-              href={`${base}#villa`}
-              className="btn border border-ivory/40 text-ivory hover:border-ivory hover:bg-ivory/10"
-            >
+            <Link href={`${base}#villa`} className="link-quiet text-sm text-bone/80">
               {t.hero.explore}
             </Link>
           </div>
-          <p className="mt-10 text-sm italic text-ivory/70">
-            {siteConfig.tagline[locale]}
-          </p>
+
+          <div className="mt-14 flex items-center gap-4">
+            <span className="hairline h-px w-12" />
+            <p className="font-display text-base italic text-clay">
+              {siteConfig.tagline[locale]}
+            </p>
+          </div>
         </div>
       </div>
     </section>

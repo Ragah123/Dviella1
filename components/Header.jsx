@@ -13,19 +13,16 @@ export default function Header({ locale }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  useEffect(() => setOpen(false), [pathname]);
 
   const base = `/${locale}`;
   const links = [
-    { href: `${base}#about`, label: t.nav.about },
     { href: `${base}#villa`, label: t.nav.villa },
     { href: `${base}#hotel`, label: t.nav.hotel },
     { href: `${base}#gallery`, label: t.nav.gallery },
@@ -34,7 +31,6 @@ export default function Header({ locale }) {
     { href: `${base}#location`, label: t.nav.location },
   ];
 
-  // Ganti bahasa: pertahankan path yang sama, tukar segmen locale.
   const otherLocale = locale === "id" ? "en" : "id";
   const switchHref = pathname.replace(
     new RegExp(`^/${locale}`),
@@ -45,42 +41,44 @@ export default function Header({ locale }) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-ivory/90 backdrop-blur-md border-b border-sand-beige/60"
+          ? "bg-canopy/92 backdrop-blur-md border-b border-bone/10"
           : "bg-transparent"
       }`}
     >
-      <div className="container-dv flex items-center justify-between py-4">
+      <div className="container-dv flex items-center justify-between py-5">
         <Link
           href={base}
-          className="heading text-2xl tracking-wider2 font-normal"
+          className="font-display text-2xl font-light tracking-wide text-bone"
         >
           {siteConfig.brand}
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-8 lg:flex">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="link-underline text-sm text-charcoal/80 hover:text-charcoal"
+              className="link-quiet text-sm text-bone/75 hover:text-bone"
             >
               {l.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <Link
             href={switchHref}
-            className="rounded-full border border-charcoal/20 px-3 py-1 text-xs font-medium uppercase tracking-wider2 hover:border-champagne hover:text-champagne"
-            aria-label={t.common.language}
+            className="text-xs font-semibold uppercase tracking-caps text-bone/60 transition-colors hover:text-sage"
+            aria-label={`${t.common.language}: ${otherLocale.toUpperCase()}`}
           >
-            {otherLocale}
+            <span className={locale === "id" ? "text-sage" : ""}>ID</span>
+            <span className="mx-1 text-bone/25">/</span>
+            <span className={locale === "en" ? "text-sage" : ""}>EN</span>
           </Link>
 
           <Link
             href={`${base}/reservation`}
-            className="btn-primary hidden md:inline-flex"
+            className="hidden text-sm text-bone/80 link-quiet md:inline-block"
           >
             {t.nav.reservation}
           </Link>
@@ -88,48 +86,32 @@ export default function Header({ locale }) {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="lg:hidden p-2"
+            className="lg:hidden p-1 text-bone"
             aria-label={open ? t.common.close : t.common.menu}
             aria-expanded={open}
           >
             <span className="relative block h-4 w-6">
-              <span
-                className={`absolute left-0 top-0 h-px w-6 bg-charcoal transition-all ${
-                  open ? "translate-y-2 rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`absolute left-0 top-2 h-px w-6 bg-charcoal transition-all ${
-                  open ? "opacity-0" : ""
-                }`}
-              />
-              <span
-                className={`absolute left-0 top-4 h-px w-6 bg-charcoal transition-all ${
-                  open ? "-translate-y-2 -rotate-45" : ""
-                }`}
-              />
+              <span className={`absolute left-0 top-0 h-px w-6 bg-current transition-all ${open ? "translate-y-2 rotate-45" : ""}`} />
+              <span className={`absolute left-0 top-2 h-px w-6 bg-current transition-all ${open ? "opacity-0" : ""}`} />
+              <span className={`absolute left-0 top-4 h-px w-6 bg-current transition-all ${open ? "-translate-y-2 -rotate-45" : ""}`} />
             </span>
           </button>
         </div>
       </div>
 
-      {/* Menu mobile */}
       {open && (
-        <div className="lg:hidden border-t border-sand-beige/60 bg-ivory/95 backdrop-blur-md">
-          <nav className="container-dv flex flex-col py-4">
+        <div className="lg:hidden border-t border-bone/10 bg-canopy/97 backdrop-blur-md">
+          <nav className="container-dv flex flex-col py-3">
             {links.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
-                className="py-3 text-sm text-charcoal/80 border-b border-sand-beige/40 last:border-0"
+                className="border-b border-bone/8 py-3.5 text-sm text-bone/80 last:border-0"
               >
                 {l.label}
               </Link>
             ))}
-            <Link
-              href={`${base}/reservation`}
-              className="btn-primary mt-4 w-full"
-            >
+            <Link href={`${base}/reservation`} className="btn-sage mt-4 w-full">
               {t.nav.reservation}
             </Link>
           </nav>

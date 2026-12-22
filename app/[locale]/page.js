@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getDict } from "@/lib/i18n";
+import { siteConfig } from "@/lib/site-config";
 import { getVilla, getHotels } from "@/lib/accommodations";
 import Hero from "@/components/Hero";
 import Section from "@/components/Section";
@@ -21,53 +23,62 @@ export default async function HomePage({ params }) {
     <>
       <Hero locale={locale} />
 
-      {/* About singkat */}
-      <Section id="about" tone="ivory">
-        <div className="grid items-center gap-10 md:grid-cols-2">
+      {/* About — still in shade, warming */}
+      <Section id="about" tone="canopy-700">
+        <div className="grid items-center gap-14 md:grid-cols-[1.1fr_1fr]">
           <div>
-            <p className="eyebrow mb-3">{t.homeAbout.eyebrow}</p>
-            <h2 className="heading text-4xl leading-tight md:text-5xl">
+            <h2 className="font-display text-display font-light text-bone">
               {t.homeAbout.title}
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-soft-gray">
+            <p className="mt-7 measure text-lg leading-relaxed text-ash">
               {t.homeAbout.body}
             </p>
-            <Link href={`${base}/about`} className="link-underline mt-6 inline-block text-sm text-champagne">
-              {t.homeAbout.link} →
+            <Link
+              href={`${base}/about`}
+              className="link-quiet mt-8 inline-flex items-center gap-2 text-sm text-sage"
+            >
+              {t.homeAbout.link}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </Link>
           </div>
-          <div className="aspect-[4/3] overflow-hidden rounded-2xl">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80"
-              alt="DVIELLA"
-              loading="lazy"
-              className="h-full w-full object-cover"
+          <div className="relative aspect-[4/5] overflow-hidden">
+            <Image
+              src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200&q=80"
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="(max-width: 768px) 100vw, 40vw"
+              className="object-cover"
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-canopy-700/60 to-transparent" />
           </div>
         </div>
       </Section>
 
-      {/* Villa (ditampilkan lebih dulu, sesuai PRD 4.1) */}
+      {/* Villa — emerges into warm paper light, presented first & large */}
       <Section
         id="villa"
-        tone="beige"
-        eyebrow={t.sections.villaTitle}
+        index="01"
+        tone="paper"
         title={t.sections.villaTitle}
         subtitle={t.sections.villaSubtitle}
       >
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8">
           {villas.map((acc) => (
-            <AccommodationCard key={acc.slug} acc={acc} locale={locale} />
+            <div key={acc.slug} className="[&_div.bg-canopy-700]:bg-canopy">
+              <AccommodationCard acc={acc} locale={locale} large />
+            </div>
           ))}
         </div>
       </Section>
 
-      {/* Hotel (di bawah Villa, dua kartu: Kirana & Tedja) */}
+      {/* Hotel — two options, back in canopy shade */}
       <Section
         id="hotel"
-        tone="ivory"
-        eyebrow={t.sections.hotelTitle}
+        index="02"
+        tone="canopy"
         title={t.sections.hotelTitle}
         subtitle={t.sections.hotelSubtitle}
       >
@@ -78,69 +89,72 @@ export default async function HomePage({ params }) {
         </div>
       </Section>
 
-      {/* Gallery */}
+      {/* Gallery — paper */}
       <Section
         id="gallery"
-        tone="white"
-        eyebrow={t.sections.galleryTitle}
+        index="03"
+        tone="sand"
         title={t.sections.galleryTitle}
         subtitle={t.sections.gallerySubtitle}
       >
         <Gallery locale={locale} />
       </Section>
 
-      {/* Pricing */}
+      {/* Pricing — canopy */}
       <Section
         id="pricing"
-        tone="ivory"
-        eyebrow={t.sections.pricingTitle}
+        index="04"
+        tone="canopy-700"
         title={t.sections.pricingTitle}
         subtitle={t.sections.pricingSubtitle}
       >
         <PricingTable locale={locale} />
       </Section>
 
-      {/* Availability */}
+      {/* Availability — paper */}
       <Section
         id="availability"
-        tone="beige"
-        eyebrow={t.sections.availabilityTitle}
+        index="05"
+        tone="paper"
         title={t.sections.availabilityTitle}
         subtitle={t.sections.availabilitySubtitle}
       >
         <AvailabilityCalendar locale={locale} />
       </Section>
 
-      {/* Testimonials */}
+      {/* Testimonials — canopy */}
       <Section
         id="testimonials"
-        tone="white"
-        eyebrow={t.sections.testimonialsTitle}
+        index="06"
+        tone="canopy"
         title={t.sections.testimonialsTitle}
         subtitle={t.sections.testimonialsSubtitle}
       >
         <Testimonials locale={locale} />
       </Section>
 
-      {/* Location */}
+      {/* Location — paper */}
       <Section
         id="location"
-        tone="ivory"
-        eyebrow={t.sections.locationTitle}
+        index="07"
+        tone="sand"
         title={t.sections.locationTitle}
         subtitle={t.sections.locationSubtitle}
       >
         <LocationMap locale={locale} />
       </Section>
 
-      {/* CTA Reservasi */}
-      <section className="bg-charcoal py-20 text-center text-ivory">
-        <div className="container-dv">
-          <h2 className="heading text-4xl md:text-5xl">{t.hero.cta}</h2>
-          <p className="mx-auto mt-4 max-w-xl text-ivory/80">
-            {t.reservation.subtitle}
+      {/* Close — warm interior light */}
+      <section className="relative overflow-hidden bg-canopy py-28 text-center">
+        <div className="absolute inset-0 bg-gradient-to-b from-canopy via-canopy-800 to-canopy" />
+        <div className="container-dv relative">
+          <p className="font-display text-base italic text-clay">
+            {siteConfig.tagline[locale]}
           </p>
-          <Link href={`${base}/reservation`} className="btn-gold mt-8">
+          <h2 className="mx-auto mt-5 max-w-3xl font-display text-display font-light text-bone">
+            {t.hero.cta}
+          </h2>
+          <Link href={`${base}/reservation`} className="btn-sage mt-10">
             {t.nav.reservation}
           </Link>
         </div>

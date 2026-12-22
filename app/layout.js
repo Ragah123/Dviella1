@@ -1,22 +1,7 @@
 import "./globals.css";
-import { Cormorant_Garamond, Inter } from "next/font/google";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-inter",
-  display: "swap",
-});
 
 export const metadata = {
-  metadataBase: new URL("https://dviella.example.com"),
+  metadataBase: new URL("https://ragah123.github.io/Dviella1"),
   title: {
     default: "DVIELLA — Villa & Hotel di Kemiling, Bandar Lampung",
     template: "%s — DVIELLA",
@@ -34,14 +19,14 @@ export const metadata = {
   openGraph: {
     title: "DVIELLA — Villa & Hotel",
     description:
-      "Villa pribadi dan pilihan Hotel di Kemiling, Bandar Lampung. Luxury minimalist.",
+      "Villa pribadi dan pilihan Hotel di Kemiling, Bandar Lampung.",
     type: "website",
   },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id" className={`${cormorant.variable} ${inter.variable}`}>
+    <html lang="id">
       <body>{children}</body>
     </html>
   );

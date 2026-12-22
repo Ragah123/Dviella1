@@ -78,9 +78,10 @@ export default function ReservationForm({ locale }) {
   }
 
   const inputCls =
-    "w-full rounded-xl border border-sand-beige bg-warm-white px-4 py-3 text-sm focus:border-champagne focus:outline-none focus:ring-1 focus:ring-champagne/40";
-  const labelCls = "mb-1.5 block text-xs font-medium text-charcoal/80";
-  const errCls = "mt-1 text-xs text-red-600";
+    "w-full border border-bone/20 bg-canopy-700 px-4 py-3.5 text-sm text-bone placeholder:text-ash/50 focus:border-sage focus:outline-none transition-colors [color-scheme:dark]";
+  const labelCls =
+    "mb-2 block text-[0.65rem] font-semibold uppercase tracking-caps text-ash";
+  const errCls = "mt-1.5 text-xs text-clay";
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr]">
@@ -181,20 +182,19 @@ export default function ReservationForm({ locale }) {
           />
         </div>
 
-        <button type="submit" className="btn-primary w-full" disabled={!ready}>
+        <button
+          type="submit"
+          className="btn-sage w-full disabled:cursor-not-allowed disabled:opacity-40"
+          disabled={!ready}
+        >
           {t.reservation.continue}
         </button>
-        {!ready && (
-          <p className="text-center text-xs text-soft-gray">
-            {t.reservation.subtitle}
-          </p>
-        )}
       </form>
 
-      {/* Ringkasan permintaan (PRD 4.12 & 5) */}
-      <aside className="h-fit rounded-2xl border border-sand-beige bg-sand-beige/25 p-7 lg:sticky lg:top-28">
-        <h3 className="heading text-2xl">{t.reservation.summary}</h3>
-        <dl className="mt-5 space-y-3 text-sm">
+      {/* Request summary (PRD 4.12 & 5) */}
+      <aside className="h-fit bg-limewash p-8 text-ink lg:sticky lg:top-28">
+        <h3 className="font-display text-2xl font-light">{t.reservation.summary}</h3>
+        <dl className="mt-6 space-y-3 text-sm">
           <Row label={t.reservation.accommodation} value={accName || "—"} />
           <Row label={t.reservation.name} value={form.name || "—"} />
           <Row label={t.reservation.phone} value={form.phone || "—"} />
@@ -209,7 +209,7 @@ export default function ReservationForm({ locale }) {
           <Row label={t.reservation.guestCount} value={form.guestCount} />
           <Row label={t.reservation.notes} value={form.notes || "—"} />
         </dl>
-        <p className="mt-6 rounded-lg bg-warm-white p-4 text-xs italic text-soft-gray">
+        <p className="mt-6 border-l-2 border-sage/60 bg-sand p-4 text-xs italic text-olivegray">
           {t.reservation.notConfirmed}
         </p>
       </aside>
@@ -219,9 +219,9 @@ export default function ReservationForm({ locale }) {
 
 function Row({ label, value }) {
   return (
-    <div className="flex justify-between gap-4 border-b border-sand-beige/60 pb-2 last:border-0">
-      <dt className="text-soft-gray">{label}</dt>
-      <dd className="text-right font-medium text-charcoal">{value}</dd>
+    <div className="flex justify-between gap-4 border-b border-ink/10 pb-2.5 last:border-0">
+      <dt className="text-olivegray">{label}</dt>
+      <dd className="text-right font-medium text-ink">{value}</dd>
     </div>
   );
 }

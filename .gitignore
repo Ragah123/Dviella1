@@ -4,3 +4,7 @@ out
 .env*.local
 .DS_Store
 *.log
+
+# impeccable review artifacts
+.impeccable/shots/
+.impeccable/review/
