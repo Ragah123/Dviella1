@@ -46,7 +46,7 @@
 :root {
   --canopy: #13211b;
   --limewash: #efe9dd;
-  --sage: #8a9a5b;
+  --sage: #c8753d;
 }
 
 html {
@@ -64,7 +64,7 @@ body {
 
 /* ---- Browser surfaces themed from the palette (craft floor) ---- */
 ::selection {
-  background: #8a9a5b;
+  background: #c8753d;
   color: #13211b;
 }
 ::-webkit-scrollbar {
@@ -79,14 +79,14 @@ body {
   border: 2px solid #13211b;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8a9a5b;
+  background: #c8753d;
 }
 * {
   scrollbar-color: #30503f #13211b;
 }
 
 :focus-visible {
-  outline: 2px solid #8a9a5b;
+  outline: 2px solid #c8753d;
   outline-offset: 3px;
   border-radius: 2px;
 }

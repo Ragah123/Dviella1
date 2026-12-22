@@ -18,16 +18,17 @@ module.exports = {
         // Paper: warm limewash / sand (interior light).
         limewash: "#EFE9DD", // warm paper
         sand: "#E2D8C4", // supporting warm surface
-        // Living accent: olive-sage (foliage in warm light).
+        // Living accent: terracotta (warm, natural, earthy).
+        // Perkiraan warna d'Viella — belum kode cat resmi.
         sage: {
-          DEFAULT: "#8A9A5B", // primary accent
-          dark: "#6E7D45",
-          light: "#AEB987",
+          DEFAULT: "#C8753D", // primary accent — terracotta
+          dark: "#B85C2B", // burnt orange
+          light: "#E69A5B", // soft orange
         },
         // Hairline only, never a field: aged brass.
-        brass: "#A8863F",
+        brass: "#B07A3A",
         // Warm interior glow for inverted/warm sections.
-        clay: "#C9A66B",
+        clay: "#E69A5B",
         // Text roles on dark ground.
         bone: "#F3EEE3", // primary text on dark
         ash: "#B6B09E", // secondary text on dark (tinted, not gray)
