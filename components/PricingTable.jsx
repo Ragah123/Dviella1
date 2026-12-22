@@ -1,11 +1,26 @@
-import { accommodations } from "@/lib/accommodations";
+"use client";
+
+import { useEffect, useState } from "react";
+import { accommodations as fallback } from "@/lib/accommodations";
+import { fetchAccommodations } from "@/lib/accommodations-db";
 import { getDict } from "@/lib/i18n";
 import { formatPrice } from "@/lib/format";
 
-// Visible structural grid: rows are rate types, columns are accommodations,
-// so Villa / Kirana / Tedja line up cell by cell for comparison.
+// Harga diambil live dari Supabase (admin → website). Fallback: data file.
 export default function PricingTable({ locale }) {
   const t = getDict(locale);
+  const [list, setList] = useState(fallback);
+
+  useEffect(() => {
+    let active = true;
+    fetchAccommodations().then((data) => {
+      if (active && data) setList(data);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const rows = [
     ["weekday", t.pricing.weekday],
     ["weekend", t.pricing.weekend],
@@ -16,10 +31,9 @@ export default function PricingTable({ locale }) {
     <div>
       <div className="overflow-x-auto">
         <div className="min-w-[640px] border-t border-bone/15">
-          {/* Header row: accommodation names */}
           <div className="grid grid-cols-4 border-b border-bone/15">
             <div className="p-5" />
-            {accommodations.map((a) => (
+            {list.map((a) => (
               <div key={a.slug} className="border-l border-bone/15 p-5">
                 <p className="font-display text-xl text-bone">{a.name}</p>
                 <p className="mt-1 text-xs text-ash">
@@ -29,13 +43,12 @@ export default function PricingTable({ locale }) {
             ))}
           </div>
 
-          {/* Rate rows */}
           {rows.map(([key, label]) => (
             <div key={key} className="grid grid-cols-4 border-b border-bone/15">
               <div className="flex items-center p-5 text-xs font-semibold uppercase tracking-caps text-sage">
                 {label}
               </div>
-              {accommodations.map((a) => (
+              {list.map((a) => (
                 <div
                   key={a.slug}
                   className="border-l border-bone/15 p-5 font-display text-lg text-clay"
