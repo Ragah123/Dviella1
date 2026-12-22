@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState, useMemo } from "react";
 import { accommodations } from "@/lib/accommodations";
 import { getDict } from "@/lib/i18n";
+import { assetPath } from "@/lib/site-config";
 
 export default function Gallery({ locale }) {
   const t = getDict(locale);
@@ -53,7 +54,7 @@ export default function Gallery({ locale }) {
             className="group relative block w-full overflow-hidden"
           >
             <Image
-              src={img.src}
+              src={assetPath(img.src)}
               alt={img.alt}
               width={600}
               height={450}
@@ -82,7 +83,7 @@ export default function Gallery({ locale }) {
             </svg>
           </button>
           <Image
-            src={lightbox.src}
+            src={assetPath(lightbox.src)}
             alt={lightbox.alt}
             width={1400}
             height={1000}

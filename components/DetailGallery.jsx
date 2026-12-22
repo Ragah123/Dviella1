@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { assetPath } from "@/lib/site-config";
 
 export default function DetailGallery({ images, name }) {
   const [active, setActive] = useState(0);
@@ -14,7 +15,7 @@ export default function DetailGallery({ images, name }) {
         className="relative block aspect-[16/10] w-full overflow-hidden"
       >
         <Image
-          src={images[active]}
+          src={assetPath(images[active])}
           alt={`${name} ${active + 1}`}
           fill
           priority
@@ -34,7 +35,7 @@ export default function DetailGallery({ images, name }) {
             }`}
           >
             <Image
-              src={src}
+              src={assetPath(src)}
               alt={`${name} thumbnail ${i + 1}`}
               fill
               loading="lazy"
@@ -62,7 +63,7 @@ export default function DetailGallery({ images, name }) {
             </svg>
           </button>
           <Image
-            src={images[active]}
+            src={assetPath(images[active])}
             alt={`${name} ${active + 1}`}
             width={1600}
             height={1000}

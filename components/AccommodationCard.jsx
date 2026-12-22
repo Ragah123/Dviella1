@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getDict } from "@/lib/i18n";
 import { formatPrice } from "@/lib/format";
+import { assetPath } from "@/lib/site-config";
 
 // Editorial crop against a flat field; label in tight caps.
 // Not a generic icon-heading-text card.
@@ -20,7 +21,7 @@ export default function AccommodationCard({ acc, locale, large = false }) {
         }`}
       >
         <Image
-          src={acc.images[0]}
+          src={assetPath(acc.images[0])}
           alt={acc.name}
           fill
           sizes={large ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 50vw"}
