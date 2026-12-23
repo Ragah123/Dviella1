@@ -11,12 +11,16 @@ export default function PenginapanPage() {
   const [msg, setMsg] = useState("");
 
   async function load() {
-    if (!isSupabaseConfigured) return setLoading(false);
+    if (!isSupabaseConfigured) {
+      setMsg("Supabase belum terkonfigurasi.");
+      return setLoading(false);
+    }
     setLoading(true);
-    const [{ data: t }, { data: u }] = await Promise.all([
+    const [{ data: t, error: e1 }, { data: u, error: e2 }] = await Promise.all([
       supabase.from("accommodation_types").select("id,slug,name,category,description,capacity,bedrooms,facilities,active").order("name"),
       supabase.from("accommodation_units").select("id,name,status,type_id").order("name"),
     ]);
+    if (e1 || e2) setMsg(`Gagal memuat: ${(e1 || e2).message}`);
     setTypes(t || []);
     setUnits(u || []);
     setLoading(false);
@@ -41,7 +45,16 @@ export default function PenginapanPage() {
       <h1 className="text-2xl font-semibold text-slate-800">Manajemen Penginapan</h1>
       <p className="mt-1 text-sm text-slate-500">Kelola tipe & unit. Perubahan tampil di website.</p>
 
-      {msg && <p className="mt-4 rounded-lg bg-emerald-50 px-4 py-2.5 text-sm text-emerald-700">{msg}</p>}
+      {msg && (
+        <p className={`mt-4 rounded-lg px-4 py-2.5 text-sm ${msg.startsWith("Gagal") ? "bg-red-50 text-red-600" : "bg-emerald-50 text-emerald-700"}`}>
+          {msg}
+        </p>
+      )}
+      {!loading && types.length === 0 && !msg && (
+        <p className="mt-4 rounded-lg bg-amber-50 px-4 py-2.5 text-sm text-amber-700">
+          Data penginapan kosong. Pastikan tabel accommodation_types terisi & izin baca aktif.
+        </p>
+      )}
 
       {loading ? (
         <p className="mt-8 text-sm text-slate-400">Memuat…</p>
