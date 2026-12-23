@@ -18,14 +18,31 @@ export function AdminAuthProvider({ children }) {
       setLoading(false);
       return;
     }
-    supabase.auth.getSession().then(({ data }) => {
-      setUser(data.session?.user ?? null);
+    let done = false;
+    const finish = (u) => {
+      done = true;
+      setUser(u ?? null);
       setLoading(false);
-    });
+    };
+
+    supabase.auth
+      .getSession()
+      .then(({ data }) => finish(data.session?.user))
+      .catch(() => finish(null));
+
+    // Jaring pengaman: jangan pernah nyangkut di "Memuat" >4 detik.
+    const t = setTimeout(() => {
+      if (!done) setLoading(false);
+    }, 4000);
+
     const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
       setUser(session?.user ?? null);
+      setLoading(false);
     });
-    return () => sub.subscription.unsubscribe();
+    return () => {
+      clearTimeout(t);
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   return (
