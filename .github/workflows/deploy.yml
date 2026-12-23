@@ -34,6 +34,9 @@ jobs:
         run: npm run build
         env:
           NODE_ENV: production
+          # Kredensial Supabase dari GitHub Secrets (lihat Settings → Secrets → Actions)
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
