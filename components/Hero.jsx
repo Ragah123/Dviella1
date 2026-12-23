@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getDict } from "@/lib/i18n";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, assetPath } from "@/lib/site-config";
 import TapisOrnament from "@/components/TapisOrnament";
 
 export default function Hero({ locale }) {
@@ -10,9 +10,9 @@ export default function Hero({ locale }) {
 
   return (
     <section className="relative min-h-[100svh] overflow-hidden bg-canopy">
-      {/* Shaded verandah: dark foliage looking toward warm interior light */}
+      {/* Foto asli Villa d'Viella: infinity pool + city view */}
       <Image
-        src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=2200&q=80"
+        src={assetPath("/images/villa/villa-11.jpg")}
         alt=""
         aria-hidden="true"
         fill
