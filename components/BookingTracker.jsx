@@ -24,8 +24,8 @@ export default function BookingTracker({ locale }) {
   }
 
   const inputCls =
-    "w-full border border-ink/20 bg-warm-white px-4 py-3 text-sm text-ink focus:border-terracotta focus:outline-none";
-  const labelCls = "mb-1.5 block text-xs font-semibold uppercase tracking-caps text-olivegray";
+    "w-full rounded-md border border-ink/15 bg-white px-4 py-3 text-sm text-ink transition-colors focus:border-terracotta focus:outline-none focus:ring-1 focus:ring-terracotta/20";
+  const labelCls = "mb-2 block text-[0.7rem] font-semibold uppercase tracking-caps text-olivegray";
 
   const statusLabel = {
     pending: "Menunggu konfirmasi",
@@ -36,7 +36,7 @@ export default function BookingTracker({ locale }) {
   };
 
   return (
-    <div className="rounded-sm bg-limewash p-6 text-ink md:p-8">
+    <div className="rounded-lg bg-limewash p-6 text-ink shadow-xl shadow-canopy/20 ring-1 ring-brass/10 md:p-8">
       <form onSubmit={submit} className="grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
         <div>
           <label className={labelCls}>Kode Booking</label>

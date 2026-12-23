@@ -93,26 +93,56 @@ export default function BookingFlow({ locale }) {
   }
 
   const inputCls =
-    "w-full border border-ink/20 bg-warm-white px-4 py-3 text-sm text-ink focus:border-terracotta focus:outline-none";
-  const labelCls = "mb-1.5 block text-xs font-semibold uppercase tracking-caps text-olivegray";
+    "w-full rounded-md border border-ink/15 bg-white px-4 py-3 text-sm text-ink transition-colors focus:border-terracotta focus:outline-none focus:ring-1 focus:ring-terracotta/20";
+  const labelCls = "mb-2 block text-[0.7rem] font-semibold uppercase tracking-caps text-olivegray";
+
+  const steps = ["Cari", "Data Pemesan", "Checkout", "Selesai"];
 
   return (
-    <div className="rounded-sm bg-limewash text-ink">
-      {/* Langkah indikator */}
-      <ol className="mb-8 flex flex-wrap gap-2 text-xs">
-        {["Cari", "Data Pemesan", "Checkout", "Selesai"].map((s, i) => (
-          <li
-            key={s}
-            className={`rounded-full px-3 py-1.5 font-medium ${
-              step === i + 1 ? "bg-terracotta text-white" : step > i + 1 ? "bg-sage-dark/20 text-sage-dark" : "bg-ink/5 text-olivegray"
-            }`}
-          >
-            {i + 1}. {s}
-          </li>
-        ))}
+    <div className="rounded-lg bg-limewash p-6 text-ink shadow-xl shadow-canopy/20 ring-1 ring-brass/10 md:p-8">
+      {/* Stepper elegan: nomor + garis penghubung */}
+      <ol className="mb-8 flex items-center">
+        {steps.map((s, i) => {
+          const num = i + 1;
+          const active = step === num;
+          const doneStep = step > num;
+          return (
+            <li key={s} className="flex flex-1 items-center last:flex-none">
+              <div className="flex items-center gap-2.5">
+                <span
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-colors ${
+                    active
+                      ? "bg-terracotta text-white"
+                      : doneStep
+                      ? "bg-sage-dark text-white"
+                      : "bg-ink/10 text-olivegray"
+                  }`}
+                >
+                  {doneStep ? "✓" : num}
+                </span>
+                <span
+                  className={`hidden text-xs font-medium sm:block ${
+                    active ? "text-ink" : "text-olivegray"
+                  }`}
+                >
+                  {s}
+                </span>
+              </div>
+              {num < steps.length && (
+                <span
+                  className={`mx-3 h-px flex-1 ${doneStep ? "bg-sage-dark/40" : "bg-ink/10"}`}
+                />
+              )}
+            </li>
+          );
+        })}
       </ol>
 
-      {err && <p className="mb-5 rounded bg-red-50 px-4 py-2.5 text-sm text-red-600">{err}</p>}
+      {err && (
+        <p className="mb-5 rounded-md border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-600">
+          {err}
+        </p>
+      )}
 
       {/* STEP 1: Cari ketersediaan */}
       {step === 1 && (
@@ -148,10 +178,10 @@ export default function BookingFlow({ locale }) {
               <p className="mb-1 text-sm text-olivegray">
                 {result.available.length} dari {result.total} unit tersedia · {n} malam · {formatPrice(total, locale)}
               </p>
-              <div className="mt-3 space-y-2">
+              <div className="mt-3 space-y-2.5">
                 {result.available.map((u) => (
-                  <div key={u.id} className="flex items-center justify-between border border-ink/15 bg-warm-white px-4 py-3">
-                    <span className="font-medium">{u.name}</span>
+                  <div key={u.id} className="flex items-center justify-between rounded-md border border-ink/12 bg-white px-5 py-4 transition-colors hover:border-terracotta/40">
+                    <span className="font-display text-lg">{u.name}</span>
                     <button onClick={() => choose(u)} className="btn-sage px-5 py-2 text-xs">Pilih & Pesan</button>
                   </div>
                 ))}
@@ -195,7 +225,7 @@ export default function BookingFlow({ locale }) {
       {/* STEP 3: Checkout */}
       {step === 3 && (
         <div className="space-y-6">
-          <div className="border border-ink/15 bg-warm-white p-5">
+          <div className="rounded-md border border-ink/12 bg-white p-6">
             <h3 className="font-display text-xl">Ringkasan Pesanan</h3>
             <dl className="mt-4 space-y-2 text-sm">
               <Row l="Akomodasi" v={`${acc.name} — ${pick?.name}`} />
@@ -211,7 +241,7 @@ export default function BookingFlow({ locale }) {
             </dl>
           </div>
 
-          <div className="border border-ink/15 bg-warm-white p-5">
+          <div className="rounded-md border border-ink/12 bg-white p-6">
             <h3 className="font-display text-xl">Pembayaran DP — Transfer Bank</h3>
             <p className="mt-2 text-sm text-olivegray">
               Transfer DP sebesar <b>{formatPrice(dp, locale)}</b> ke rekening berikut, lalu konfirmasi via WhatsApp dengan menyertakan kode booking.
@@ -245,7 +275,7 @@ export default function BookingFlow({ locale }) {
           <p className="mt-2 text-sm text-olivegray">Simpan kode booking Anda:</p>
           <p className="mt-2 font-display text-3xl text-terracotta">{done.code}</p>
 
-          <div className="mx-auto mt-6 max-w-sm border border-ink/15 bg-warm-white p-5 text-left text-sm">
+          <div className="mx-auto mt-6 max-w-sm rounded-md border border-ink/12 bg-white p-6 text-left text-sm">
             <Row l="Akomodasi" v={`${acc.name} — ${pick?.name}`} />
             <Row l="Check-in" v={search.checkIn} />
             <Row l="Check-out" v={search.checkOut} />
