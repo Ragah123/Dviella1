@@ -121,7 +121,7 @@ export default async function HomePage({ params }) {
         title={t.sections.galleryTitle}
         subtitle={t.sections.gallerySubtitle}
       >
-        <Gallery locale={locale} />
+        <Gallery locale={locale} limit={9} />
       </Section>
 
       {/* Pricing — canopy */}

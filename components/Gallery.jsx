@@ -6,7 +6,8 @@ import { accommodations } from "@/lib/accommodations";
 import { getDict } from "@/lib/i18n";
 import { assetPath } from "@/lib/site-config";
 
-export default function Gallery({ locale }) {
+// `limit`: batasi jumlah foto (beranda). Tanpa limit = galeri penuh.
+export default function Gallery({ locale, limit }) {
   const t = getDict(locale);
   const [filter, setFilter] = useState("all");
   const [lightbox, setLightbox] = useState(null);
@@ -16,7 +17,7 @@ export default function Gallery({ locale }) {
     ...accommodations.map((a) => ({ key: a.slug, label: a.name })),
   ];
 
-  const images = useMemo(() => {
+  const allImages = useMemo(() => {
     const list = [];
     accommodations.forEach((a) => {
       if (filter === "all" || filter === a.slug) {
@@ -28,23 +29,49 @@ export default function Gallery({ locale }) {
     return list;
   }, [filter]);
 
+  // Pada beranda (limit): sebaran lintas akomodasi agar variatif.
+  const images = useMemo(() => {
+    if (!limit) return allImages;
+    const byAcc = accommodations.map((a) =>
+      a.images.map((src, i) => ({ src, alt: `${a.name} ${i + 1}`, slug: a.slug }))
+    );
+    const spread = [];
+    let i = 0;
+    while (spread.length < limit) {
+      let added = false;
+      for (const arr of byAcc) {
+        if (arr[i]) {
+          spread.push(arr[i]);
+          added = true;
+          if (spread.length >= limit) break;
+        }
+      }
+      if (!added) break;
+      i++;
+    }
+    return spread;
+  }, [limit]);
+
   return (
     <div>
-      <div className="mb-10 flex flex-wrap gap-3">
-        {categories.map((c) => (
-          <button
-            key={c.key}
-            onClick={() => setFilter(c.key)}
-            className={`px-4 py-2 text-xs font-semibold uppercase tracking-caps transition-colors ${
-              filter === c.key
-                ? "bg-ink text-limewash"
-                : "border border-ink/20 text-olivegray hover:border-sage-dark hover:text-sage-dark"
-            }`}
-          >
-            {c.label}
-          </button>
-        ))}
-      </div>
+      {/* Filter kategori hanya di galeri penuh (bukan beranda) */}
+      {!limit && (
+        <div className="mb-10 flex flex-wrap gap-3">
+          {categories.map((c) => (
+            <button
+              key={c.key}
+              onClick={() => setFilter(c.key)}
+              className={`px-4 py-2 text-xs font-semibold uppercase tracking-caps transition-colors ${
+                filter === c.key
+                  ? "bg-ink text-limewash"
+                  : "border border-ink/20 text-olivegray hover:border-sage-dark hover:text-sage-dark"
+              }`}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="columns-2 gap-4 md:columns-3 [&>*]:mb-4">
         {images.map((img, i) => (
@@ -65,6 +92,14 @@ export default function Gallery({ locale }) {
           </button>
         ))}
       </div>
+
+      {limit && (
+        <div className="mt-10 text-center">
+          <a href={`/${locale}/galeri`} className="btn-line-ink">
+            {locale === "en" ? "View full gallery" : "Lihat semua galeri"}
+          </a>
+        </div>
+      )}
 
       {lightbox && (
         <div

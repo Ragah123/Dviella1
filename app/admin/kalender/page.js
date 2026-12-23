@@ -159,7 +159,7 @@ export default function KalenderPage() {
             })}
           </div>
 
-          <div className="mt-5 flex flex-wrap gap-4 text-xs text-slate-500">
+          <div className="mt-5 flex flex-wrap gap-4 text-xs text-slate-700">
             <Legend c="bg-white border border-slate-300" l="Tersedia" />
             <Legend c="bg-emerald-200" l="Terpesan" />
             <Legend c="bg-amber-200" l="Pending" />

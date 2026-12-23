@@ -114,13 +114,18 @@ export default function AvailabilityCalendar({ locale }) {
             if (!day) return <div key={`e-${i}`} />;
             const status = statusForDay(slug, day);
             const past = isPast(day);
+            const isToday =
+              offset === 0 &&
+              day === today.getDate() &&
+              month === today.getMonth() &&
+              year === today.getFullYear();
             return (
               <div
                 key={day}
-                className={`flex aspect-square items-center justify-center border text-sm ${
+                className={`relative flex aspect-square items-center justify-center border text-sm ${
                   past ? "opacity-25 border-transparent" : statusStyle[status]
-                }`}
-                title={t.availability[status]}
+                } ${isToday ? "ring-2 ring-terracotta ring-offset-1 font-semibold" : ""}`}
+                title={isToday ? "Hari ini" : t.availability[status]}
               >
                 {day}
               </div>
