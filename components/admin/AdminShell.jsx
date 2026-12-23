@@ -25,8 +25,9 @@ export default function AdminShell({ children }) {
   const [open, setOpen] = useState(false);
 
   // Guard: belum login → ke /admin/login (kecuali sedang di login).
-  // pathname bisa punya trailing slash (trailingSlash: true), jadi normalkan.
-  const isLogin = pathname.replace(/\/$/, "") === "/admin/login";
+  // pathname bisa null (render pertama) atau punya trailing slash; normalkan.
+  const path = (pathname ?? "").replace(/\/$/, "");
+  const isLogin = path === "/admin/login";
   useEffect(() => {
     if (!loading && !user && !isLogin) router.replace("/admin/login");
   }, [loading, user, isLogin, router]);
@@ -63,11 +64,10 @@ export default function AdminShell({ children }) {
         </div>
         <nav className="flex flex-col gap-1 p-3">
           {NAV.map((n) => {
-            const current = pathname.replace(/\/$/, "");
             const active =
               n.href === "/admin"
-                ? current === "/admin"
-                : current.startsWith(n.href);
+                ? path === "/admin"
+                : path.startsWith(n.href);
             return (
               <Link
                 key={n.href}

@@ -20,6 +20,7 @@ function genCode() {
 export default function BookingPage() {
   const [rows, setRows] = useState([]);
   const [types, setTypes] = useState([]);
+  const [units, setUnits] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("all");
   const [q, setQ] = useState("");
@@ -29,15 +30,17 @@ export default function BookingPage() {
   async function load() {
     if (!isSupabaseConfigured) return setLoading(false);
     setLoading(true);
-    const [{ data: b }, { data: t }] = await Promise.all([
+    const [{ data: b }, { data: t }, { data: u }] = await Promise.all([
       supabase
         .from("bookings")
         .select("id,code,check_in,check_out,adults,children,source,total_price,status,notes,customers(name,whatsapp),accommodation_types(name)")
         .order("created_at", { ascending: false }),
       supabase.from("accommodation_types").select("id,name").order("name"),
+      supabase.from("accommodation_units").select("id,name,type_id").order("name"),
     ]);
     setRows(b || []);
     setTypes(t || []);
+    setUnits(u || []);
     setLoading(false);
   }
   useEffect(() => {
@@ -146,6 +149,7 @@ export default function BookingPage() {
       {showForm && (
         <BookingForm
           types={types}
+          units={units}
           onClose={() => setShowForm(false)}
           onSaved={() => {
             setShowForm(false);
@@ -159,11 +163,13 @@ export default function BookingPage() {
   );
 }
 
-function BookingForm({ types, onClose, onSaved }) {
+function BookingForm({ types, units, onClose, onSaved }) {
   const [f, setF] = useState({
-    name: "", whatsapp: "", type_id: "", check_in: "", check_out: "",
+    name: "", whatsapp: "", type_id: "", unit_id: "", check_in: "", check_out: "",
     adults: 1, children: 0, source: "manual", total_price: 0, status: "pending",
   });
+  // Unit yang cocok dengan tipe terpilih.
+  const unitOptions = units.filter((u) => u.type_id === f.type_id);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   const up = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }));
@@ -179,6 +185,10 @@ function BookingForm({ types, onClose, onSaved }) {
       setErr("Check-out harus setelah check-in.");
       return;
     }
+    if (unitOptions.length > 1 && !f.unit_id) {
+      setErr("Pilih unit (tipe ini punya beberapa unit).");
+      return;
+    }
     setBusy(true);
     // buat customer
     const { data: cust, error: ce } = await supabase
@@ -191,10 +201,13 @@ function BookingForm({ types, onClose, onSaved }) {
       setErr(ce.message);
       return;
     }
+    // Pilih unit: yang dipilih, atau otomatis bila tipe hanya punya 1 unit.
+    const unitId = f.unit_id || (unitOptions.length === 1 ? unitOptions[0].id : null);
     const { error } = await supabase.from("bookings").insert({
       code: genCode(),
       customer_id: cust.id,
       type_id: f.type_id,
+      unit_id: unitId,
       check_in: f.check_in,
       check_out: f.check_out,
       adults: Number(f.adults),
@@ -224,9 +237,21 @@ function BookingForm({ types, onClose, onSaved }) {
           <div className="col-span-2"><label className={label}>Nama Tamu *</label><input className={input} value={f.name} onChange={up("name")} /></div>
           <div><label className={label}>WhatsApp</label><input className={input} value={f.whatsapp} onChange={up("whatsapp")} /></div>
           <div><label className={label}>Akomodasi *</label>
-            <select className={input} value={f.type_id} onChange={up("type_id")}>
+            <select
+              className={input}
+              value={f.type_id}
+              onChange={(e) => setF((s) => ({ ...s, type_id: e.target.value, unit_id: "" }))}
+            >
               <option value="">— pilih —</option>
               {types.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+            </select>
+          </div>
+          <div><label className={label}>Unit {unitOptions.length > 1 ? "*" : ""}</label>
+            <select className={input} value={f.unit_id} onChange={up("unit_id")} disabled={!f.type_id}>
+              <option value="">
+                {!f.type_id ? "— pilih tipe dulu —" : unitOptions.length === 1 ? unitOptions[0].name : "— pilih unit —"}
+              </option>
+              {unitOptions.map((u) => <option key={u.id} value={u.id}>{u.name}</option>)}
             </select>
           </div>
           <div><label className={label}>Check-in *</label><input type="date" className={input} value={f.check_in} onChange={up("check_in")} /></div>

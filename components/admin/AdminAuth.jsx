@@ -30,9 +30,15 @@ export function AdminAuthProvider({ children }) {
       .then(({ data }) => finish(data.session?.user))
       .catch(() => finish(null));
 
-    // Jaring pengaman: jangan pernah nyangkut di "Memuat" >4 detik.
+    // Jaring pengaman: jika getSession lambat, baca ulang sesi (bukan
+    // sekadar matikan loading dgn user=null, yang bisa menendang admin login).
     const t = setTimeout(() => {
-      if (!done) setLoading(false);
+      if (!done) {
+        supabase.auth
+          .getSession()
+          .then(({ data }) => finish(data.session?.user))
+          .catch(() => finish(null));
+      }
     }, 4000);
 
     const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
