@@ -84,7 +84,7 @@ export default async function AboutPage({ params }) {
           <Link href={base} className="btn-line">
             {t.common.backToHome}
           </Link>
-          <Link href={`${base}/reservation`} className="btn-sage">
+          <Link href={`${base}/booking`} className="btn-sage">
             {t.nav.reservation}
           </Link>
         </div>

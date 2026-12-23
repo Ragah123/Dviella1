@@ -79,7 +79,7 @@ export default function Header({ locale }) {
           </Link>
 
           <Link
-            href={`${base}/reservation`}
+            href={`${base}/booking`}
             className="hidden text-sm text-bone/80 link-quiet md:inline-block"
           >
             {t.nav.reservation}
@@ -113,7 +113,7 @@ export default function Header({ locale }) {
                 {l.label}
               </Link>
             ))}
-            <Link href={`${base}/reservation`} className="btn-sage mt-4 w-full">
+            <Link href={`${base}/booking`} className="btn-sage mt-4 w-full">
               {t.nav.reservation}
             </Link>
           </nav>

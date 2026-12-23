@@ -13,7 +13,8 @@ export default function Footer({ locale }) {
     { href: `${base}#gallery`, label: t.nav.gallery },
     { href: `${base}#pricing`, label: t.nav.pricing },
     { href: `${base}/rules`, label: t.rulesPage.nav },
-    { href: `${base}/reservation`, label: t.nav.reservation },
+    { href: `${base}/booking`, label: t.nav.reservation },
+    { href: `${base}/lacak`, label: "Lacak Booking" },
   ];
 
   return (

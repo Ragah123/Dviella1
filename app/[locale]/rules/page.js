@@ -87,7 +87,7 @@ export default async function RulesPage({ params }) {
         </div>
 
         <div className="mt-16 flex flex-wrap gap-4">
-          <Link href={`${base}/reservation`} className="btn-sage">
+          <Link href={`${base}/booking`} className="btn-sage">
             {t.nav.reservation}
           </Link>
           <Link href={base} className="btn-line-ink">

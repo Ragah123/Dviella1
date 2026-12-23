@@ -184,7 +184,7 @@ export default async function HomePage({ params }) {
           <h2 className="mx-auto mt-5 max-w-3xl font-display text-display font-light text-bone">
             {t.hero.cta}
           </h2>
-          <Link href={`${base}/reservation`} className="btn-sage mt-10">
+          <Link href={`${base}/booking`} className="btn-sage mt-10">
             {t.nav.reservation}
           </Link>
         </div>
