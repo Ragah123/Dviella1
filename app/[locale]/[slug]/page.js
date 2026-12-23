@@ -151,7 +151,7 @@ export default async function AccommodationDetail({ params }) {
               </div>
 
               <Link
-                href={`${base}/reservation?accommodation=${acc.slug}`}
+                href={`${base}/booking?accommodation=${acc.slug}`}
                 className="btn-sage mt-7 w-full"
               >
                 {t.common.checkAvailability}

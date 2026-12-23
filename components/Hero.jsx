@@ -43,7 +43,7 @@ export default function Hero({ locale }) {
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-5">
-            <Link href={`${base}/reservation`} className="btn-sage">
+            <Link href={`${base}/booking`} className="btn-sage">
               {t.hero.cta}
             </Link>
             <Link href={`${base}#villa`} className="link-quiet text-sm text-bone/80">
