@@ -11,6 +11,8 @@ export default function KalenderPage() {
   const [offset, setOffset] = useState(0);
   const [loading, setLoading] = useState(true);
   const [msg, setMsg] = useState("");
+  const [blockForm, setBlockForm] = useState({ start: "", end: "", reason: "" });
+  const [blocking, setBlocking] = useState(false);
 
   async function loadUnits() {
     if (!isSupabaseConfigured) return setLoading(false);
@@ -63,13 +65,30 @@ export default function KalenderPage() {
     return { type: "available" };
   }
 
-  async function blockMonth() {
-    const start = `${year}-${String(month + 1).padStart(2, "0")}-01`;
-    const end = `${year}-${String(month + 1).padStart(2, "0")}-${new Date(year, month + 1, 0).getDate()}`;
-    const reason = prompt("Alasan blokir (opsional):", "Maintenance");
-    if (reason === null) return;
-    const { error } = await supabase.from("availability_blocks").insert({ unit_id: unitId, start_date: start, end_date: end, reason });
-    setMsg(error ? `Gagal: ${error.message}` : "Bulan ini diblokir.");
+  async function blockRange(e) {
+    e.preventDefault();
+    setMsg("");
+    const { start, end, reason } = blockForm;
+    if (!start || !end) {
+      setMsg("Isi tanggal mulai dan selesai.");
+      return;
+    }
+    if (end < start) {
+      setMsg("Tanggal selesai harus setelah atau sama dengan tanggal mulai.");
+      return;
+    }
+    setBlocking(true);
+    const { error } = await supabase
+      .from("availability_blocks")
+      .insert({ unit_id: unitId, start_date: start, end_date: end, reason: reason || "Maintenance" });
+    setBlocking(false);
+    if (error) {
+      setMsg(`Gagal: ${error.message}`);
+      return;
+    }
+    const days = Math.round((new Date(end) - new Date(start)) / 86400000) + 1;
+    setMsg(`Tanggal diblokir (${days} hari).`);
+    setBlockForm({ start: "", end: "", reason: "" });
     setTimeout(() => setMsg(""), 3000);
     loadData();
   }
@@ -102,9 +121,27 @@ export default function KalenderPage() {
               <button onClick={() => setOffset((o) => o - 1)} className="h-9 w-9 rounded-lg border border-slate-200 hover:border-terracotta">‹</button>
               <span className="min-w-[150px] text-center font-medium">{label}</span>
               <button onClick={() => setOffset((o) => o + 1)} className="h-9 w-9 rounded-lg border border-slate-200 hover:border-terracotta">›</button>
-              <button onClick={blockMonth} className="ml-2 rounded-lg border border-slate-300 px-3 py-2 text-xs text-slate-600 hover:border-terracotta hover:text-terracotta">Blokir bulan ini</button>
             </div>
           </div>
+
+          {/* Blokir rentang tanggal (maintenance) */}
+          <form onSubmit={blockRange} className="mt-5 flex flex-wrap items-end gap-3 rounded-xl bg-slate-50 p-4">
+            <div>
+              <label className="mb-1 block text-xs font-medium text-slate-500">Blokir dari</label>
+              <input type="date" value={blockForm.start} onChange={(e) => setBlockForm({ ...blockForm, start: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-terracotta" />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-medium text-slate-500">Sampai</label>
+              <input type="date" min={blockForm.start} value={blockForm.end} onChange={(e) => setBlockForm({ ...blockForm, end: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-terracotta" />
+            </div>
+            <div className="flex-1 min-w-[160px]">
+              <label className="mb-1 block text-xs font-medium text-slate-500">Alasan</label>
+              <input type="text" placeholder="Maintenance" value={blockForm.reason} onChange={(e) => setBlockForm({ ...blockForm, reason: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-terracotta" />
+            </div>
+            <button type="submit" disabled={blocking} className="rounded-lg bg-terracotta px-4 py-2 text-sm font-medium text-white hover:bg-[#F47755] disabled:opacity-50">
+              {blocking ? "…" : "Blokir Tanggal"}
+            </button>
+          </form>
 
           <div className="mt-5 grid grid-cols-7 gap-1.5 text-center">
             {["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"].map((d) => (
