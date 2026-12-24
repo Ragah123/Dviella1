@@ -28,6 +28,7 @@ const TONES = {
 };
 
 import TapisOrnament from "@/components/TapisOrnament";
+import Reveal from "@/components/Reveal";
 
 export default function Section({
   id,
@@ -57,7 +58,7 @@ export default function Section({
       )}
       <div className="container-dv relative">
         {title && (
-          <header className="mb-14 max-w-3xl">
+          <Reveal as="header" className="mb-14 max-w-3xl">
             {/* Heading leads; the index rides beside it, not as a kicker above. */}
             <div className="flex items-baseline gap-5">
               {index && (
@@ -73,9 +74,9 @@ export default function Section({
               </p>
             )}
             <span className={`mt-8 block h-px w-full ${c.rule}`} />
-          </header>
+          </Reveal>
         )}
-        {children}
+        <Reveal delay={100}>{children}</Reveal>
       </div>
     </section>
   );

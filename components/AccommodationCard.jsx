@@ -13,7 +13,7 @@ export default function AccommodationCard({ acc, locale, large = false }) {
   return (
     <Link
       href={`${base}/${acc.slug}`}
-      className="group block overflow-hidden bg-canopy-700 transition-colors duration-500 hover:bg-canopy-600"
+      className="group block overflow-hidden bg-canopy-700 transition-all duration-500 hover:-translate-y-1 hover:bg-canopy-600 hover:shadow-2xl hover:shadow-canopy/40"
     >
       <div
         className={`relative overflow-hidden ${
