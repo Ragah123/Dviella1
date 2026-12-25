@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { accommodations } from "@/lib/accommodations";
-import { siteConfig, buildWhatsAppUrl } from "@/lib/site-config";
+import { siteConfig, buildWhatsAppUrl, assetPath } from "@/lib/site-config";
 import { formatPrice } from "@/lib/format";
 import {
   findAvailableUnits,
@@ -32,6 +33,7 @@ export default function BookingFlow({ locale }) {
   const [pick, setPick] = useState(null); // unit terpilih
   const [form, setForm] = useState({ name: "", whatsapp: "", email: "", notes: "" });
   const [done, setDone] = useState(null); // {code}
+  const [payMethod, setPayMethod] = useState("transfer"); // transfer | qris
 
   const acc = accommodations.find((a) => a.slug === search.slug);
   const n = nights(search.checkIn, search.checkOut);
@@ -242,15 +244,52 @@ export default function BookingFlow({ locale }) {
           </div>
 
           <div className="rounded-md border border-ink/12 bg-white p-6">
-            <h3 className="font-display text-xl">Pembayaran DP — Transfer Bank</h3>
+            <h3 className="font-display text-xl">Pembayaran DP</h3>
             <p className="mt-2 text-sm text-olivegray">
-              Transfer DP sebesar <b>{formatPrice(dp, locale)}</b> ke rekening berikut, lalu konfirmasi via WhatsApp dengan menyertakan kode booking.
+              Bayar DP <b>{formatPrice(dp, locale)}</b>, lalu konfirmasi via WhatsApp dengan kode booking Anda.
             </p>
-            <dl className="mt-4 space-y-1.5 text-sm">
-              <Row l="Bank" v={siteConfig.bank.name} />
-              <Row l="No. Rekening" v={siteConfig.bank.account} />
-              <Row l="Atas Nama" v={siteConfig.bank.holder} />
-            </dl>
+
+            {/* Pilih metode */}
+            <div className="mt-4 flex gap-2">
+              <button
+                type="button"
+                onClick={() => setPayMethod("transfer")}
+                className={`flex-1 rounded-md border px-4 py-2.5 text-sm font-medium transition-colors ${payMethod === "transfer" ? "border-terracotta bg-terracotta text-white" : "border-ink/15 text-ink hover:border-terracotta/40"}`}
+              >
+                Transfer Bank
+              </button>
+              <button
+                type="button"
+                onClick={() => setPayMethod("qris")}
+                className={`flex-1 rounded-md border px-4 py-2.5 text-sm font-medium transition-colors ${payMethod === "qris" ? "border-terracotta bg-terracotta text-white" : "border-ink/15 text-ink hover:border-terracotta/40"}`}
+              >
+                QRIS
+              </button>
+            </div>
+
+            {payMethod === "transfer" ? (
+              <dl className="mt-5 space-y-1.5 text-sm">
+                <Row l="Bank" v={siteConfig.bank.name} />
+                <Row l="No. Rekening" v={siteConfig.bank.account} />
+                <Row l="Atas Nama" v={siteConfig.bank.holder} />
+              </dl>
+            ) : (
+              <div className="mt-5 flex flex-col items-center">
+                <div className="overflow-hidden rounded-md border border-ink/12 bg-white p-2">
+                  <Image
+                    src={assetPath(siteConfig.qrisImage)}
+                    alt="QRIS DVIELLA LAMPUNG"
+                    width={280}
+                    height={395}
+                    className="h-auto w-[240px]"
+                  />
+                </div>
+                <p className="mt-3 text-center text-xs text-olivegray">
+                  Scan dengan aplikasi bank/e-wallet apa pun · DVIELLA LAMPUNG
+                </p>
+              </div>
+            )}
+
             <p className="mt-4 rounded bg-mustard/20 px-3 py-2 text-xs text-ink">
               Booking belum terkonfirmasi sampai pemilik memverifikasi pembayaran Anda. Batas bayar {siteConfig.paymentDeadlineHours} jam.
             </p>
