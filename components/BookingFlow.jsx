@@ -11,6 +11,7 @@ import {
   calcTotal,
   nights,
   createBooking,
+  uploadPaymentProof,
   DP_RATE,
 } from "@/lib/booking";
 
@@ -34,6 +35,9 @@ export default function BookingFlow({ locale }) {
   const [form, setForm] = useState({ name: "", whatsapp: "", email: "", notes: "" });
   const [done, setDone] = useState(null); // {code}
   const [payMethod, setPayMethod] = useState("transfer"); // transfer | qris
+  const [proofFile, setProofFile] = useState(null);
+  const [proofBusy, setProofBusy] = useState(false);
+  const [proofMsg, setProofMsg] = useState("");
 
   const acc = accommodations.find((a) => a.slug === search.slug);
   const n = nights(search.checkIn, search.checkOut);
@@ -92,6 +96,27 @@ export default function BookingFlow({ locale }) {
     if (r.error) return setErr(r.error);
     setDone({ code: r.code });
     setStep(4);
+  }
+
+  async function submitProof() {
+    setProofMsg("");
+    if (!proofFile) {
+      setProofMsg("Pilih file bukti transfer/QRIS dulu.");
+      return;
+    }
+    setProofBusy(true);
+    const r = await uploadPaymentProof({
+      code: done.code,
+      file: proofFile,
+      amount: dp,
+      method: payMethod,
+    });
+    setProofBusy(false);
+    if (r.error) {
+      setProofMsg(`Gagal: ${r.error}`);
+      return;
+    }
+    setProofMsg("ok");
   }
 
   const inputCls =
@@ -321,8 +346,40 @@ export default function BookingFlow({ locale }) {
             <Row l="DP yang harus dibayar" v={formatPrice(dp, locale)} accent />
           </div>
 
-          <p className="mt-5 text-sm text-olivegray">
-            Transfer DP ke {siteConfig.bank.name} {siteConfig.bank.account} ({siteConfig.bank.holder}), lalu konfirmasi:
+          {/* Upload bukti bayar (opsional) — admin verifikasi dari dashboard */}
+          <div className="mx-auto mt-6 max-w-sm rounded-md border border-ink/12 bg-white p-6 text-left">
+            <h4 className="font-display text-lg">Unggah Bukti Bayar</h4>
+            <p className="mt-1 text-xs text-olivegray">
+              Opsional. Unggah screenshot transfer/QRIS; admin akan memverifikasi dari sistem.
+            </p>
+            {proofMsg === "ok" ? (
+              <p className="mt-4 rounded bg-sage-dark/10 px-3 py-2.5 text-sm text-sage-dark">
+                ✓ Bukti terkirim. Menunggu verifikasi pemilik.
+              </p>
+            ) : (
+              <div className="mt-3 space-y-3">
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => setProofFile(e.target.files?.[0] || null)}
+                  className="block w-full text-sm text-ink file:mr-3 file:rounded-md file:border-0 file:bg-ink/10 file:px-3 file:py-2 file:text-xs file:font-medium"
+                />
+                {proofMsg && proofMsg !== "ok" && (
+                  <p className="text-xs text-red-600">{proofMsg}</p>
+                )}
+                <button
+                  onClick={submitProof}
+                  disabled={proofBusy}
+                  className="btn-sage w-full py-2.5 text-sm disabled:opacity-50"
+                >
+                  {proofBusy ? "Mengunggah…" : "Kirim Bukti"}
+                </button>
+              </div>
+            )}
+          </div>
+
+          <p className="mt-6 text-sm text-olivegray">
+            Atau konfirmasi via WhatsApp:
           </p>
           <a
             href={buildWhatsAppUrl(
@@ -330,7 +387,7 @@ export default function BookingFlow({ locale }) {
             )}
             target="_blank"
             rel="noreferrer"
-            className="btn-sage mt-4"
+            className="btn-line-ink mt-3"
           >
             Konfirmasi via WhatsApp
           </a>

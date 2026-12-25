@@ -22,7 +22,7 @@ export default function PembayaranPage() {
     if (!isSupabaseConfigured) return setLoading(false);
     setLoading(true);
     const [{ data: p }, { data: b }] = await Promise.all([
-      supabase.from("payments").select("id,type,amount,method,status,paid_at,bookings(code,customers(name))").order("created_at", { ascending: false }),
+      supabase.from("payments").select("id,type,amount,method,status,paid_at,proof_url,bookings(code,customers(name))").order("created_at", { ascending: false }),
       supabase.from("bookings").select("id,code,customers(name)").order("created_at", { ascending: false }),
     ]);
     setRows(p || []);
@@ -62,6 +62,7 @@ export default function PembayaranPage() {
                 <th className="px-4 py-3">Jenis</th>
                 <th className="px-4 py-3 text-right">Nominal</th>
                 <th className="px-4 py-3">Metode</th>
+                <th className="px-4 py-3">Bukti</th>
                 <th className="px-4 py-3">Status</th>
               </tr>
             </thead>
@@ -73,6 +74,15 @@ export default function PembayaranPage() {
                   <td className="px-4 py-3">{PTYPE[r.type]}</td>
                   <td className="px-4 py-3 text-right">{new Intl.NumberFormat("id-ID").format(r.amount || 0)}</td>
                   <td className="px-4 py-3 text-slate-500">{r.method || "—"}</td>
+                  <td className="px-4 py-3">
+                    {r.proof_url ? (
+                      <a href={r.proof_url} target="_blank" rel="noreferrer" className="text-terracotta hover:underline">
+                        Lihat
+                      </a>
+                    ) : (
+                      <span className="text-slate-300">—</span>
+                    )}
+                  </td>
                   <td className="px-4 py-3">
                     <select value={r.status} onChange={(e) => setStatus(r.id, e.target.value)} className={`rounded-full border-0 px-2.5 py-1 text-xs font-medium ${PSTYLE[r.status]}`}>
                       {PSTATUS.map((s) => <option key={s} value={s}>{s}</option>)}
