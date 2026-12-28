@@ -7,7 +7,7 @@ import TapisOrnament from "@/components/TapisOrnament";
 export const metadata = {
   title: "About",
   description:
-    "Profil dan cerita DVIELLA — penginapan tenang di Kemiling, Bandar Lampung.",
+    "Profil dan cerita d'Viella — penginapan tenang di Kemiling, Bandar Lampung.",
 };
 
 export default async function AboutPage({ params }) {
@@ -17,20 +17,20 @@ export default async function AboutPage({ params }) {
 
   const content = {
     id: {
-      title: "Tentang DVIELLA",
+      title: "Tentang d'Viella",
       lead: "Sebuah peristirahatan yang tenang di Kemiling, Bandar Lampung.",
       paras: [
-        "DVIELLA hadir untuk mereka yang mencari ketenangan tanpa kehilangan kenyamanan. Ruang yang lapang, privasi penuh, dan perhatian pada detail, di antara cahaya hangat dan dedaunan.",
+        "d'Viella hadir untuk mereka yang mencari ketenangan tanpa kehilangan kenyamanan. Ruang yang lapang, privasi penuh, dan perhatian pada detail, di antara cahaya hangat dan dedaunan.",
         "Kami menyediakan Villa pribadi serta dua pilihan akomodasi hotel: Kirana, yang memiliki pool kecil, dan Tedja Family Room yang dirancang untuk keluarga.",
         "Setiap akomodasi dirawat agar tamu merasa seperti di rumah sendiri. Reservasi dilakukan secara personal melalui WhatsApp agar kami dapat memastikan ketersediaan dan kebutuhan Anda.",
       ],
       note: "Konten ini bersifat umum dan tidak mengklaim fasilitas yang belum dikonfirmasi pemilik. Detail akan diperbarui setelah data lengkap tersedia.",
     },
     en: {
-      title: "About DVIELLA",
+      title: "About d'Viella",
       lead: "A quiet retreat in Kemiling, Bandar Lampung.",
       paras: [
-        "DVIELLA is made for those seeking calm without giving up comfort. Spacious living, full privacy, and attention to detail, among warm light and foliage.",
+        "d'Viella is made for those seeking calm without giving up comfort. Spacious living, full privacy, and attention to detail, among warm light and foliage.",
         "We offer a private Villa and two hotel options: Kirana, featuring a small pool, and Tedja Family Room, designed for families.",
         "Every accommodation is cared for so guests feel at home. Reservations are handled personally via WhatsApp so we can confirm availability and your needs.",
       ],

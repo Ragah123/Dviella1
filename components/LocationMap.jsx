@@ -31,7 +31,7 @@ export default function LocationMap({ locale }) {
 
       <div className="overflow-hidden md:col-span-3">
         <iframe
-          title="DVIELLA Location"
+          title="d'Viella Location"
           src={siteConfig.maps.embedSrc}
           width="100%"
           height="100%"

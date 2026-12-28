@@ -20,13 +20,21 @@ export default function AccommodationCard({ acc, locale, large = false }) {
           large ? "aspect-[16/11]" : "aspect-[4/3]"
         }`}
       >
-        <Image
-          src={assetPath(acc.images[0])}
-          alt={acc.name}
-          fill
-          sizes={large ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 50vw"}
-          className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
-        />
+        {acc.images && acc.images.length > 0 ? (
+          <Image
+            src={assetPath(acc.images[0])}
+            alt={acc.name}
+            fill
+            sizes={large ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 50vw"}
+            className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-canopy-600 text-center">
+            <span className="caps-label text-ash">
+              {locale === "en" ? "Photos coming soon" : "Foto menyusul"}
+            </span>
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-canopy/80 via-transparent to-transparent" />
 
         {acc.pool && (
@@ -38,7 +46,7 @@ export default function AccommodationCard({ acc, locale, large = false }) {
 
         {/* Name sits over the crop, editorial */}
         <div className="absolute inset-x-0 bottom-0 p-6">
-          <span className="caps-label">
+          <span className="caps-label-dark">
             {acc.type === "villa" ? t.nav.villa : t.nav.hotel}
           </span>
           <h3 className="mt-1 font-display text-3xl font-light text-bone">

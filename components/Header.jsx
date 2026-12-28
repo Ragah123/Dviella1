@@ -69,12 +69,16 @@ export default function Header({ locale }) {
         <div className="flex items-center gap-4">
           <Link
             href={switchHref}
-            className="text-xs font-semibold uppercase tracking-caps text-bone/60 transition-colors hover:text-sage"
-            aria-label={`${t.common.language}: ${otherLocale.toUpperCase()}`}
+            className="text-xs font-semibold uppercase tracking-caps text-bone/70 transition-colors hover:text-clay"
+            title={
+              otherLocale === "en"
+                ? "Switch language to English"
+                : "Ganti bahasa ke Indonesia"
+            }
           >
-            <span className={locale === "id" ? "text-sage" : ""}>ID</span>
-            <span className="mx-1 text-bone/25">/</span>
-            <span className={locale === "en" ? "text-sage" : ""}>EN</span>
+            <span className={locale === "id" ? "text-clay" : "text-bone/50"}>ID</span>
+            <span className="mx-1 text-bone/30">/</span>
+            <span className={locale === "en" ? "text-clay" : "text-bone/50"}>EN</span>
           </Link>
 
           <Link

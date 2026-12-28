@@ -208,7 +208,7 @@ create policy "public_read_testimonials" on testimonials
 -- Seed data awal: 3 tipe + 6 unit + harga (sesuai PRD).
 -- =============================================================
 insert into accommodation_types (slug, name, category, capacity, bedrooms) values
-  ('villa', 'Villa DVIELLA', 'villa', 25, 5),
+  ('villa', 'Villa d''Viella', 'villa', 25, 5),
   ('kirana', 'Kirana', 'cottage', 2, 1),
   ('tedja-family-room', 'Tedja Family Room', 'cottage', 4, 2)
 on conflict (slug) do nothing;

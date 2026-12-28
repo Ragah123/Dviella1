@@ -45,7 +45,7 @@ export default function PricingTable({ locale }) {
 
           {rows.map(([key, label]) => (
             <div key={key} className="grid grid-cols-4 border-b border-bone/15">
-              <div className="flex items-center p-5 text-xs font-semibold uppercase tracking-caps text-sage">
+              <div className="flex items-center p-5 text-xs font-semibold uppercase tracking-caps text-clay">
                 {label}
               </div>
               {list.map((a) => (

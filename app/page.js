@@ -15,7 +15,7 @@ export default function RootPage() {
   return (
     <div className="flex min-h-[70svh] items-center justify-center bg-canopy">
       <Link href={`/${DEFAULT_LOCALE}`} className="font-display text-xl text-sage link-quiet">
-        DVIELLA — Masuk ke situs / Enter site
+        d'Viella — Masuk ke situs / Enter site
       </Link>
     </div>
   );

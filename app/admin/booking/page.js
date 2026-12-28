@@ -185,8 +185,17 @@ function BookingForm({ types, units, onClose, onSaved }) {
       setErr("Check-out harus setelah check-in.");
       return;
     }
-    if (unitOptions.length > 1 && !f.unit_id) {
-      setErr("Pilih unit (tipe ini punya beberapa unit).");
+    // Unit WAJIB (BUG-005): hindari booking dengan unit_id null yang lolos
+    // proteksi double-booking. Auto-pilih bila tipe hanya punya 1 unit.
+    const resolvedUnitId =
+      f.unit_id || (unitOptions.length === 1 ? unitOptions[0].id : "");
+    if (!resolvedUnitId) {
+      setErr("Pilih unit untuk tipe ini.");
+      return;
+    }
+    // Pastikan unit yang dipilih memang milik tipe terpilih.
+    if (!unitOptions.some((u) => u.id === resolvedUnitId)) {
+      setErr("Unit tidak sesuai dengan tipe akomodasi.");
       return;
     }
     setBusy(true);
@@ -201,13 +210,11 @@ function BookingForm({ types, units, onClose, onSaved }) {
       setErr(ce.message);
       return;
     }
-    // Pilih unit: yang dipilih, atau otomatis bila tipe hanya punya 1 unit.
-    const unitId = f.unit_id || (unitOptions.length === 1 ? unitOptions[0].id : null);
     const { error } = await supabase.from("bookings").insert({
       code: genCode(),
       customer_id: cust.id,
       type_id: f.type_id,
-      unit_id: unitId,
+      unit_id: resolvedUnitId,
       check_in: f.check_in,
       check_out: f.check_out,
       adults: Number(f.adults),

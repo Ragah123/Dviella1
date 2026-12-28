@@ -22,6 +22,8 @@ export default async function BookingPage({ params }) {
               src={assetPath("/images/villa/villa-1.jpg")}
               alt="d'Viella"
               fill
+              loading="eager"
+              fetchPriority="high"
               sizes="40vw"
               className="object-cover"
             />

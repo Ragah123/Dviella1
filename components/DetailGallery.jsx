@@ -4,9 +4,27 @@ import Image from "next/image";
 import { useState } from "react";
 import { assetPath } from "@/lib/site-config";
 
-export default function DetailGallery({ images, name }) {
+export default function DetailGallery({ images, name, locale = "id" }) {
   const [active, setActive] = useState(0);
   const [lightbox, setLightbox] = useState(false);
+
+  // Belum ada foto asli (mis. Kirana/Tedja). Placeholder jujur (BUG-006).
+  if (!images || images.length === 0) {
+    return (
+      <div className="flex aspect-[16/10] w-full items-center justify-center bg-sand text-center">
+        <div>
+          <p className="font-display text-xl text-ink">
+            {locale === "en" ? "Photos coming soon" : "Foto menyusul"}
+          </p>
+          <p className="mt-2 text-sm text-olivegray">
+            {locale === "en"
+              ? "Real photos of this unit will appear here."
+              : "Foto asli unit ini akan tampil di sini."}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -18,7 +36,8 @@ export default function DetailGallery({ images, name }) {
           src={assetPath(images[active])}
           alt={`${name} ${active + 1}`}
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="(max-width: 1024px) 100vw, 66vw"
           className="object-cover"
         />

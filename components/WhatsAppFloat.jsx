@@ -3,8 +3,8 @@ import { buildWhatsAppUrl } from "@/lib/site-config";
 export default function WhatsAppFloat({ locale }) {
   const msg =
     locale === "en"
-      ? "Hello DVIELLA, I would like to ask about availability."
-      : "Halo DVIELLA, saya ingin menanyakan ketersediaan.";
+      ? "Hello d'Viella, I would like to ask about availability."
+      : "Halo d'Viella, saya ingin menanyakan ketersediaan.";
 
   return (
     <a

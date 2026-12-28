@@ -16,7 +16,8 @@ export default function Hero({ locale }) {
         alt=""
         aria-hidden="true"
         fill
-        priority
+        loading="eager"
+        fetchPriority="high"
         sizes="100vw"
         className="object-cover opacity-70"
       />
@@ -31,7 +32,7 @@ export default function Hero({ locale }) {
       <div className="container-dv relative z-10 flex min-h-[100svh] flex-col justify-end pb-16 pt-32">
         {/* Top line: name + location, small */}
         <div className="absolute left-6 right-6 top-28 flex items-center justify-between md:left-10 md:right-10">
-          <span className="caps-label">{t.hero.subtitle}</span>
+          <span className="caps-label-dark">{t.hero.subtitle}</span>
         </div>
 
         <div className="max-w-4xl animate-rise">

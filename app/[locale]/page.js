@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getDict } from "@/lib/i18n";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, assetPath } from "@/lib/site-config";
 import { getVilla, getHotels } from "@/lib/accommodations";
 import TapisOrnament from "@/components/TapisOrnament";
 import Hero from "@/components/Hero";
@@ -46,7 +46,7 @@ export default async function HomePage({ params }) {
           </div>
           <div className="relative aspect-[4/5] overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200&q=80"
+              src={assetPath("/images/villa/villa-11.jpg")}
               alt=""
               aria-hidden="true"
               fill

@@ -1,28 +1,74 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { accommodations } from "@/lib/accommodations";
 import { getDict } from "@/lib/i18n";
+import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 
-// Availability is managed SEPARATELY per accommodation (PRD 4.9).
-// Demo "booked"/"unavailable" data; Phase 2 sources this from the database.
-const DEMO_OFFSETS = {
-  villa: { booked: [5, 6, 7], unavailable: [20] },
-  kirana: { booked: [10, 11], unavailable: [25, 26] },
-  "tedja-family-room": { booked: [14, 15, 16], unavailable: [] },
-};
-
-function statusForDay(slug, day) {
-  const o = DEMO_OFFSETS[slug] || { booked: [], unavailable: [] };
-  if (o.unavailable.includes(day)) return "unavailable";
-  if (o.booked.includes(day)) return "booked";
-  return "available";
-}
+// Ketersediaan nyata per akomodasi (BUG-004: tidak lagi memakai data DEMO).
+// Sumber: RPC get_availability (hanya unit_id + rentang tanggal, tanpa data
+// pribadi) + availability_blocks (maintenance). Sebuah tanggal "terpesan"
+// bila SELURUH unit tipe itu terisi; "tidak tersedia" bila diblokir.
 
 export default function AvailabilityCalendar({ locale }) {
   const t = getDict(locale);
   const [slug, setSlug] = useState(accommodations[0].slug);
   const [offset, setOffset] = useState(0);
+
+  const [totalUnits, setTotalUnits] = useState(0);
+  const [unitIds, setUnitIds] = useState([]);
+  const [bookings, setBookings] = useState([]); // {unit_id, check_in, check_out}
+  const [blocks, setBlocks] = useState([]); // {unit_id, start_date, end_date}
+  const [status, setStatus] = useState("loading"); // loading | ready | error
+
+  // Ambil unit + ketersediaan tiap kali akomodasi berubah.
+  useEffect(() => {
+    let cancelled = false;
+    async function run() {
+      if (!isSupabaseConfigured) {
+        setStatus("error");
+        return;
+      }
+      setStatus("loading");
+      try {
+        const { data: ty } = await supabase
+          .from("accommodation_types")
+          .select("id")
+          .eq("slug", slug)
+          .single();
+        if (!ty) throw new Error("type");
+        const { data: units } = await supabase
+          .from("accommodation_units")
+          .select("id,status")
+          .eq("type_id", ty.id);
+        const activeUnits = (units || []).filter((u) => u.status === "active");
+        const ids = activeUnits.map((u) => u.id);
+
+        const [{ data: bk }, { data: bl }] = await Promise.all([
+          supabase.rpc("get_availability", { p_type_slug: slug }),
+          ids.length
+            ? supabase
+                .from("availability_blocks")
+                .select("unit_id,start_date,end_date")
+                .in("unit_id", ids)
+            : Promise.resolve({ data: [] }),
+        ]);
+
+        if (cancelled) return;
+        setTotalUnits(activeUnits.length);
+        setUnitIds(ids);
+        setBookings(bk || []);
+        setBlocks(bl || []);
+        setStatus("ready");
+      } catch {
+        if (!cancelled) setStatus("error");
+      }
+    }
+    run();
+    return () => {
+      cancelled = true;
+    };
+  }, [slug]);
 
   const { year, month, cells, label } = useMemo(() => {
     const now = new Date();
@@ -38,6 +84,29 @@ export default function AvailabilityCalendar({ locale }) {
     const label = d.toLocaleDateString(loc, { month: "long", year: "numeric" });
     return { year: y, month: m, cells: arr, label };
   }, [offset, locale]);
+
+  // Status tanggal: available bila minimal 1 unit bebas; booked bila semua
+  // unit terpesan; unavailable bila semua unit diblokir (maintenance).
+  function statusForDay(day) {
+    if (status !== "ready" || totalUnits === 0) return "available";
+    const dayStr = new Date(year, month, day).toISOString().split("T")[0];
+    const takenByBooking = new Set();
+    const takenByBlock = new Set();
+    // Satu malam [dayStr, next). Booking menutup malam jika check_in<=day<check_out.
+    bookings.forEach((b) => {
+      if (b.check_in <= dayStr && dayStr < b.check_out) takenByBooking.add(b.unit_id);
+    });
+    blocks.forEach((bl) => {
+      if (bl.start_date <= dayStr && dayStr <= bl.end_date) takenByBlock.add(bl.unit_id);
+    });
+    const freeUnits = unitIds.filter(
+      (id) => !takenByBooking.has(id) && !takenByBlock.has(id)
+    );
+    if (freeUnits.length > 0) return "available";
+    // Tidak ada unit bebas: bedakan diblokir vs terpesan.
+    const allBlocked = unitIds.every((id) => takenByBlock.has(id));
+    return allBlocked ? "unavailable" : "booked";
+  }
 
   const weekdays =
     locale === "en"
@@ -104,34 +173,49 @@ export default function AvailabilityCalendar({ locale }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-7 gap-1.5 text-center">
-          {weekdays.map((w) => (
-            <div key={w} className="py-2 text-[0.65rem] font-semibold uppercase tracking-caps text-olivegray">
-              {w}
-            </div>
-          ))}
-          {cells.map((day, i) => {
-            if (!day) return <div key={`e-${i}`} />;
-            const status = statusForDay(slug, day);
-            const past = isPast(day);
-            const isToday =
-              offset === 0 &&
-              day === today.getDate() &&
-              month === today.getMonth() &&
-              year === today.getFullYear();
-            return (
-              <div
-                key={day}
-                className={`relative flex aspect-square items-center justify-center border text-sm ${
-                  past ? "opacity-25 border-transparent" : statusStyle[status]
-                } ${isToday ? "ring-2 ring-terracotta ring-offset-1 font-semibold" : ""}`}
-                title={isToday ? "Hari ini" : t.availability[status]}
-              >
-                {day}
+        {status === "loading" && (
+          <p className="py-16 text-center text-sm text-olivegray">
+            {locale === "en" ? "Loading availability…" : "Memuat ketersediaan…"}
+          </p>
+        )}
+        {status === "error" && (
+          <p className="py-16 text-center text-sm text-terracotta">
+            {locale === "en"
+              ? "Availability could not be loaded. Please check dates on the booking page."
+              : "Ketersediaan gagal dimuat. Silakan cek tanggal di halaman booking."}
+          </p>
+        )}
+
+        {status === "ready" && (
+          <div className="grid grid-cols-7 gap-1.5 text-center">
+            {weekdays.map((w) => (
+              <div key={w} className="py-2 text-[0.65rem] font-semibold uppercase tracking-caps text-olivegray">
+                {w}
               </div>
-            );
-          })}
-        </div>
+            ))}
+            {cells.map((day, i) => {
+              if (!day) return <div key={`e-${i}`} />;
+              const s = statusForDay(day);
+              const past = isPast(day);
+              const isToday =
+                offset === 0 &&
+                day === today.getDate() &&
+                month === today.getMonth() &&
+                year === today.getFullYear();
+              return (
+                <div
+                  key={day}
+                  className={`relative flex aspect-square items-center justify-center border text-sm ${
+                    past ? "opacity-25 border-transparent" : statusStyle[s]
+                  } ${isToday ? "ring-2 ring-terracotta ring-offset-1 font-semibold" : ""}`}
+                  title={isToday ? (locale === "en" ? "Today" : "Hari ini") : t.availability[s]}
+                >
+                  {day}
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );

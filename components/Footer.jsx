@@ -34,7 +34,7 @@ export default function Footer({ locale }) {
         </div>
 
         <div>
-          <h3 className="caps-label">{t.footer.quickLinks}</h3>
+          <h3 className="caps-label-dark">{t.footer.quickLinks}</h3>
           <ul className="mt-5 space-y-3 text-sm text-bone/80">
             {links.map((l) => (
               <li key={l.href}>
@@ -47,7 +47,7 @@ export default function Footer({ locale }) {
         </div>
 
         <div>
-          <h3 className="caps-label">{t.footer.contact}</h3>
+          <h3 className="caps-label-dark">{t.footer.contact}</h3>
           <p className="mt-5 text-sm leading-relaxed text-bone/80">
             {siteConfig.address[locale]}
           </p>

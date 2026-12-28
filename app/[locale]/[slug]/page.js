@@ -63,11 +63,11 @@ export default async function AccommodationDetail({ params }) {
         <div className="grid gap-14 lg:grid-cols-[1.6fr_1fr]">
           {/* Left: gallery + description */}
           <div>
-            <DetailGallery images={acc.images} name={acc.name} />
+            <DetailGallery images={acc.images} name={acc.name} locale={locale} />
 
             <div className="mt-12">
               <div className="flex items-baseline gap-4">
-                <span className="caps-label">
+                <span className="caps-label-dark">
                   {acc.type === "villa" ? t.nav.villa : t.nav.hotel}
                 </span>
                 {acc.pool && (

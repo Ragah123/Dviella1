@@ -3,13 +3,13 @@ import "./globals.css";
 export const metadata = {
   metadataBase: new URL("https://ragah123.github.io/Dviella1"),
   title: {
-    default: "DVIELLA — Villa & Hotel di Kemiling, Bandar Lampung",
-    template: "%s — DVIELLA",
+    default: "d'Viella — Villa & Hotel di Kemiling, Bandar Lampung",
+    template: "%s — d'Viella",
   },
   description:
-    "DVIELLA menghadirkan Villa pribadi dan pilihan Hotel (Kirana & Tedja Family Room) di Kemiling, Bandar Lampung. Reservasi mudah melalui WhatsApp.",
+    "d'Viella menghadirkan Villa pribadi dan pilihan Hotel (Kirana & Tedja Family Room) di Kemiling, Bandar Lampung. Reservasi mudah melalui WhatsApp.",
   keywords: [
-    "DVIELLA",
+    "d'Viella",
     "villa Bandar Lampung",
     "hotel Kemiling",
     "penginapan Lampung",
@@ -17,10 +17,28 @@ export const metadata = {
     "Tedja Family Room",
   ],
   openGraph: {
-    title: "DVIELLA — Villa & Hotel",
+    title: "d'Viella — Villa & Hotel",
     description:
       "Villa pribadi dan pilihan Hotel di Kemiling, Bandar Lampung.",
     type: "website",
+    url: "/",
+    siteName: "d'Viella",
+    images: [
+      {
+        // Foto asli Villa d'Viella (BUG-011). Path RELATIF (tanpa slash depan)
+        // agar diselesaikan terhadap metadataBase yang sudah memuat /Dviella1.
+        url: "images/villa/villa-1.jpg",
+        width: 1600,
+        height: 900,
+        alt: "Villa d'Viella, Kemiling, Bandar Lampung",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "d'Viella — Villa & Hotel",
+    description: "Villa pribadi dan pilihan Hotel di Kemiling, Bandar Lampung.",
+    images: ["images/villa/villa-1.jpg"],
   },
 };
 

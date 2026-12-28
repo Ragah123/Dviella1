@@ -5,42 +5,45 @@
 /* ============================================================
    Self-hosted fonts — "The Lampung Verandah"
    Spectral (display serif), Figtree (body grotesk)
-   Paths resolve against basePath via the /fonts public dir.
+   URL menyertakan basePath /Dviella1 agar font termuat di produksi
+   (GitHub Pages). Sebelumnya "/fonts/..." tanpa basePath -> 404, font
+   jatuh ke system font. BUG-017. Di dev lokal (root /) font fallback;
+   tidak memengaruhi hasil produksi.
    ============================================================ */
 @font-face {
   font-family: "Spectral";
   font-style: normal;
   font-weight: 300;
   font-display: swap;
-  src: url("/fonts/spectral-300-latin.woff2") format("woff2");
+  src: url("/Dviella1/fonts/spectral-300-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Spectral";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/spectral-400-latin.woff2") format("woff2");
+  src: url("/Dviella1/fonts/spectral-400-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Spectral";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/fonts/spectral-600-latin.woff2") format("woff2");
+  src: url("/Dviella1/fonts/spectral-600-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Spectral";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/spectral-700-latin.woff2") format("woff2");
+  src: url("/Dviella1/fonts/spectral-700-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Figtree";
   font-style: normal;
   font-weight: 300 700;
   font-display: swap;
-  src: url("/fonts/figtree-latin.woff2") format("woff2");
+  src: url("/Dviella1/fonts/figtree-latin.woff2") format("woff2");
 }
 
 :root {
@@ -118,9 +121,14 @@ body {
     @apply mx-auto w-full max-w-6xl px-6 md:px-10;
   }
 
-  /* Tight tracked caps label — replaces the banned eyebrow role. */
+  /* Tight tracked caps label — replaces the banned eyebrow role.
+     Default = terracotta untuk kontras cukup (>=4.5:1) di atas cream. */
   .caps-label {
-    @apply text-[0.7rem] font-semibold uppercase tracking-caps text-sage;
+    @apply text-[0.7rem] font-semibold uppercase tracking-caps text-terracotta;
+  }
+  /* Varian untuk ground gelap (canopy/charcoal): mustard lolos kontras. */
+  .caps-label-dark {
+    @apply text-[0.7rem] font-semibold uppercase tracking-caps text-clay;
   }
 
   .measure {

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { accommodations } from "@/lib/accommodations";
 import { siteConfig, buildWhatsAppUrl, assetPath } from "@/lib/site-config";
-import { formatPrice } from "@/lib/format";
+import { formatPrice, normalizeWhatsApp } from "@/lib/format";
 import {
   findAvailableUnits,
   calcTotal,
@@ -70,8 +70,11 @@ export default function BookingFlow({ locale }) {
   function toCheckout(e) {
     e.preventDefault();
     setErr("");
-    if (!form.name.trim() || !form.whatsapp.trim())
-      return setErr("Nama dan nomor WhatsApp wajib diisi.");
+    if (!form.name.trim()) return setErr("Nama wajib diisi.");
+    const wa = normalizeWhatsApp(form.whatsapp);
+    if (!wa.ok) return setErr(wa.error);
+    // Simpan nomor ter-normalisasi agar konsisten dgn tracking.
+    setForm((s) => ({ ...s, whatsapp: wa.value }));
     setStep(3);
   }
 

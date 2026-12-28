@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, useMemo } from "react";
 import { accommodations } from "@/lib/accommodations";
 import { getDict } from "@/lib/i18n";
@@ -73,6 +74,21 @@ export default function Gallery({ locale, limit }) {
         </div>
       )}
 
+      {images.length === 0 && (
+        <div className="flex min-h-[40vh] items-center justify-center bg-sand/60 text-center">
+          <div>
+            <p className="font-display text-xl text-ink">
+              {locale === "en" ? "Photos coming soon" : "Foto menyusul"}
+            </p>
+            <p className="mt-2 text-sm text-olivegray">
+              {locale === "en"
+                ? "Real photos of this accommodation will appear here."
+                : "Foto asli akomodasi ini akan tampil di sini."}
+            </p>
+          </div>
+        </div>
+      )}
+
       <div className="columns-2 gap-4 md:columns-3 [&>*]:mb-4">
         {images.map((img, i) => (
           <button
@@ -95,9 +111,9 @@ export default function Gallery({ locale, limit }) {
 
       {limit && (
         <div className="mt-10 text-center">
-          <a href={`/${locale}/galeri`} className="btn-line-ink">
+          <Link href={`/${locale}/galeri`} className="btn-line-ink">
             {locale === "en" ? "View full gallery" : "Lihat semua galeri"}
-          </a>
+          </Link>
         </div>
       )}
 
