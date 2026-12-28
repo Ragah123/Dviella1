@@ -22,11 +22,6 @@ export default function LocationMap({ locale }) {
           </svg>
           {t.common.getDirections}
         </a>
-        <p className="mt-7 measure text-xs italic text-olivegray">
-          {locale === "en"
-            ? "Map location is a placeholder; replace with exact coordinates."
-            : "Titik peta masih placeholder; ganti dengan koordinat yang tepat."}
-        </p>
       </div>
 
       <div className="overflow-hidden md:col-span-3">

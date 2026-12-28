@@ -38,14 +38,19 @@ Semua data placeholder ditandai dengan komentar `PLACEHOLDER`.
 5. **Testimoni** → `lib/accommodations.js` (`testimonials`, hanya yang `approved: true` tampil).
 6. **Logo & media sosial** → `lib/site-config.js` (`social`).
 
-## Catatan tentang Fase berikutnya (belum dibangun)
+## Status implementasi
 
-- **Fase 2 — Reservasi dinamis:** kalender ketersediaan saat ini adalah **pratinjau**
-  (`components/AvailabilityCalendar.jsx`) dengan data demo. Integrasi Supabase
-  (akomodasi, harga, reservasi, blocked_dates), validasi konflik di backend,
-  status booking (Pending/Confirmed/Cancelled), dan admin dashboard menyusul.
-  Tanggal dikelola **terpisah per akomodasi** sesuai PRD 4.9.
-- **Fase 3:** manajemen testimonial, SEO lanjutan, optimasi performa, analytics.
+- **Reservasi dinamis (selesai):** kalender ketersediaan
+  (`components/AvailabilityCalendar.jsx`) memakai data nyata dari Supabase
+  via RPC `get_availability`. Booking online (cek ketersediaan, checkout DP,
+  transfer/QRIS, upload bukti, lacak), validasi konflik di server, status
+  booking, dan admin dashboard sudah ada. Tanggal dikelola terpisah per
+  akomodasi (PRD 4.9).
+- **Migrasi keamanan:** jalankan `supabase/fix-audit-security.sql` lalu ikuti
+  `supabase/MIGRATION-GUIDE.md` untuk mengaktifkan validasi server penuh dan
+  menutup akses baca `bookings` oleh anon.
+- **Berikutnya (opsional):** payment gateway (Midtrans/Xendit), SEO lanjutan,
+  analytics.
 
 ## Sesuai PRD
 
