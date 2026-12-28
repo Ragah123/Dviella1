@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getDict } from "@/lib/i18n";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, assetPath } from "@/lib/site-config";
 import TapisOrnament from "@/components/TapisOrnament";
 
 export const metadata = {
@@ -45,11 +45,12 @@ export default async function AboutPage({ params }) {
       {/* Opening band */}
       <div className="relative overflow-hidden pt-40 pb-20">
         <Image
-          src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=2000&q=80"
+          src={assetPath("/images/villa/villa-11.jpg")}
           alt=""
           aria-hidden="true"
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover opacity-30"
         />

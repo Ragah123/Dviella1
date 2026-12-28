@@ -16,9 +16,6 @@ const nextConfig = {
   images: {
     // GitHub Pages tidak punya server optimasi gambar.
     unoptimized: true,
-    remotePatterns: [
-      { protocol: "https", hostname: "images.unsplash.com" },
-    ],
   },
 };
 
