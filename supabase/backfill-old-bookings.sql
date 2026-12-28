@@ -1,0 +1,58 @@
+-- =============================================================
+-- BACKFILL unit_id untuk 2 booking lama (BUG-005).
+-- JANGAN JALANKAN sebelum unit dikonfirmasi pemilik & konflik tanggal
+-- diputuskan. File ini TERPISAH dari migrasi utama secara sengaja.
+--
+-- Konteks (hasil pemeriksaan read-only, TIDAK diubah):
+--   DVL-202612-9502  villa  2026-12-23 -> 2026-12-25  (unit_id NULL)
+--   DVL-202612-5410  villa  2026-12-23 -> 2026-12-24  (unit_id NULL)
+-- Tipe 'villa' hanya memiliki 1 unit aktif bernama "Villa"
+-- (id 4ff014d9-386c-48b1-b520-f8dd64e7ce17), jadi unit dapat DIPASTIKAN,
+-- bukan ditebak. NAMUN kedua booking OVERLAP pada unit yang sama
+-- (23->25 vs 23->24): ini konflik double-booking yang SUDAH ADA di data.
+--
+-- PUTUSKAN DULU: apakah kedua booking valid?
+--   - Jika salah satu harus dibatalkan, ubah status-nya ke 'cancelled'
+--     LEBIH DAHULU (lihat Opsi B), baru backfill yang tersisa.
+--   - Jika keduanya valid di unit berbeda, villa hanya punya 1 unit,
+--     jadi tidak mungkin keduanya aktif bersamaan — harus ada keputusan.
+--
+-- SEMUA perintah di bawah pakai WHERE code spesifik; tidak menyentuh
+-- booking lain. Tidak ada DELETE.
+-- =============================================================
+
+-- -------- Langkah 0: lihat dulu (read-only) --------
+-- select code, unit_id, type_id, check_in, check_out, status, source
+-- from bookings
+-- where code in ('DVL-202612-9502','DVL-202612-5410');
+
+-- -------- Opsi A: kedua booking dianggap valid (unit villa) --------
+-- Hanya jalankan bila Anda menerima bahwa keduanya menempati unit villa.
+-- (Catatan: tetap akan tampak sebagai konflik tanggal; pertimbangkan Opsi B.)
+--
+-- update bookings
+--   set unit_id = (select id from accommodation_units
+--                  where type_id = (select id from accommodation_types where slug='villa')
+--                    and name = 'Villa' limit 1)
+--   where code in ('DVL-202612-9502','DVL-202612-5410')
+--     and unit_id is null
+--     and type_id = (select id from accommodation_types where slug='villa');
+
+-- -------- Opsi B (disarankan bila salah satu tidak valid) --------
+-- 1) Batalkan booking yang tidak jadi (ganti <KODE_BATAL> sesuai keputusan):
+-- update bookings set status = 'cancelled'
+--   where code = '<KODE_BATAL>';
+--
+-- 2) Backfill unit pada booking yang tetap valid (ganti <KODE_VALID>):
+-- update bookings
+--   set unit_id = (select id from accommodation_units
+--                  where type_id = (select id from accommodation_types where slug='villa')
+--                    and name = 'Villa' limit 1)
+--   where code = '<KODE_VALID>'
+--     and unit_id is null;
+
+-- -------- Verifikasi setelah backfill --------
+-- select code, unit_id, status from bookings
+-- where code in ('DVL-202612-9502','DVL-202612-5410');
+-- Harapan: tidak ada lagi unit_id NULL pada booking berstatus aktif
+-- (pending/confirmed/checked_in/checked_out).
