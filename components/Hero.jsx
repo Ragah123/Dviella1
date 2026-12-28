@@ -12,7 +12,7 @@ export default function Hero({ locale }) {
     <section className="relative min-h-[100svh] overflow-hidden bg-canopy">
       {/* Foto asli Villa d'Viella: infinity pool + city view */}
       <Image
-        src={assetPath("/images/villa/villa-11.jpg")}
+        src={assetPath("/images/villa/villa-3.jpg")}
         alt=""
         aria-hidden="true"
         fill

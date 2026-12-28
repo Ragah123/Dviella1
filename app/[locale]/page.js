@@ -46,7 +46,7 @@ export default async function HomePage({ params }) {
           </div>
           <div className="relative aspect-[4/5] overflow-hidden">
             <Image
-              src={assetPath("/images/villa/villa-11.jpg")}
+              src={assetPath("/images/villa/villa-3.jpg")}
               alt=""
               aria-hidden="true"
               fill

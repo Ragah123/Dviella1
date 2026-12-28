@@ -45,7 +45,7 @@ export default async function AboutPage({ params }) {
       {/* Opening band */}
       <div className="relative overflow-hidden pt-40 pb-20">
         <Image
-          src={assetPath("/images/villa/villa-11.jpg")}
+          src={assetPath("/images/villa/villa-3.jpg")}
           alt=""
           aria-hidden="true"
           fill
