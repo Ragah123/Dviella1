@@ -31,6 +31,7 @@ export default function Gallery({ locale, limit }) {
   }, [filter]);
 
   // Pada beranda (limit): sebaran lintas akomodasi agar variatif.
+  // Tanpa limit (halaman galeri penuh): ikuti hasil filter (allImages).
   const images = useMemo(() => {
     if (!limit) return allImages;
     const byAcc = accommodations.map((a) =>
@@ -51,7 +52,7 @@ export default function Gallery({ locale, limit }) {
       i++;
     }
     return spread;
-  }, [limit]);
+  }, [limit, allImages]);
 
   return (
     <div>
