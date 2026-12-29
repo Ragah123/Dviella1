@@ -1,5 +1,13 @@
 -- =============================================================
--- BACKFILL unit_id untuk 2 booking lama (BUG-005).
+-- [USANG / TIDAK DIPAKAI] BACKFILL unit_id untuk 2 booking lama (BUG-005).
+--
+-- UPDATE 28 Des: pemilik mengonfirmasi DVL-202612-9502 & DVL-202612-5410
+-- adalah DATA TESTING. Keduanya DIHAPUS lewat cleanup-test-bookings.sql,
+-- jadi backfill ini TIDAK PERLU dijalankan. File disimpan sebagai arsip.
+-- Setelah cleanup, langsung: alter table bookings validate constraint
+-- chk_booking_has_unit;
+--
+-- (Konten lama di bawah dibiarkan untuk referensi; JANGAN jalankan.)
 -- JANGAN JALANKAN sebelum unit dikonfirmasi pemilik & konflik tanggal
 -- diputuskan. File ini TERPISAH dari migrasi utama secara sengaja.
 --

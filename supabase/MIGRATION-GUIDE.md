@@ -45,14 +45,28 @@ left join payments p on p.booking_id = b.id
 where b.code in ('DVL-202612-6228','DVL-202612-5444','DVL-202612-2013')
 group by b.code, b.status, b.notes;
 ```
-Harapan: `jumlah_pembayaran = 0` untuk ketiganya. **Jika ada pembayaran,
-JANGAN hapus** — laporkan dulu. Hapus hanya bila `jumlah_pembayaran = 0`
-dan Anda yakin ini data uji.
+Harapan: `jumlah_pembayaran = 0`. **Jika ada pembayaran, JANGAN hapus** —
+laporkan dulu. Hapus hanya bila sudah dipastikan data uji.
 
-> Penghapusan booking TEST TIDAK termasuk dalam migrasi ini dan tidak
-> disediakan sebagai skrip otomatis (sesuai aturan: jangan hapus booking).
-> Bila ingin menghapus setelah cek di atas bersih, lakukan manual lewat
-> Admin Dashboard atau minta skrip terpisah dengan konfirmasi eksplisit.
+> Pemilik telah mengonfirmasi KELIMA booking (termasuk DVL-202612-9502 &
+> DVL-202612-5410) adalah DATA TESTING. Cleanup disediakan sebagai skrip
+> terpisah `cleanup-test-bookings.sql` (verifikasi-dulu, baru hapus, dalam
+> transaksi yang bisa di-rollback). Karena 2 booking NULL itu dihapus
+> (bukan di-backfill), `backfill-old-bookings.sql` menjadi USANG.
+
+---
+
+## 1.5 Cleanup 5 booking testing — `cleanup-test-bookings.sql`
+
+Lakukan SEBELUM migrasi utama agar tidak ada lagi booking ber-unit_id NULL
+saat constraint divalidasi.
+
+1. SQL Editor → jalankan **Langkah 1 (read-only)** di file itu; pastikan hasil
+   sesuai (idealnya `jumlah_payment = 0`).
+2. Jalankan **Langkah 2** (hapus 5 booking; payment terkait ikut via cascade).
+   Pastikan "DELETE 5"; jika bukan, `rollback;`.
+3. Jalankan **Langkah 3** (hapus 5 customer uji orphan) — opsional tapi rapi.
+4. Jalankan **Langkah 4** (verifikasi: sisa = 0).
 
 ---
 
@@ -82,11 +96,11 @@ File idempotent (aman diulang). Jalankan **seluruh isi file sekali**:
 
 ---
 
-## 3. Backfill 2 booking lama — `backfill-old-bookings.sql`
+## 3. ~~Backfill 2 booking lama~~ — TIDAK DIPERLUKAN
 
-**Jalankan HANYA setelah Anda memutuskan** nasib 2 booking overlap
-(lihat 1a). Villa punya 1 unit, jadi unit pasti; yang perlu keputusan adalah
-konflik tanggal. Ikuti Opsi A atau B di dalam file. Jangan jalankan membabi buta.
+Pemilik mengonfirmasi 2 booking NULL (9502, 5410) adalah data testing, jadi
+dihapus di Langkah 1.5 (bukan di-backfill). `backfill-old-bookings.sql` usang.
+Lewati bagian ini dan lanjut ke validasi constraint.
 
 ---
 

@@ -251,9 +251,11 @@ begin
   end if;
 end $$;
 
--- Setelah 2 baris lama (DVL-202612-9502, DVL-202612-5410) diberi unit oleh
--- pemilik, jalankan baris berikut untuk mengaktifkan validasi penuh:
+-- Setelah tidak ada lagi booking AKTIF ber-unit_id NULL, aktifkan validasi:
 --   alter table bookings validate constraint chk_booking_has_unit;
+-- Catatan: 2 baris NULL lama (DVL-202612-9502, DVL-202612-5410) adalah data
+-- TESTING dan dihapus lewat cleanup-test-bookings.sql, BUKAN di-backfill.
+-- Jalankan cleanup dulu, baru VALIDATE.
 
 -- -------------------------------------------------------------
 -- Verifikasi cepat (opsional, jalankan terpisah untuk cek):
