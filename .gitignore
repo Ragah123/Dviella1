@@ -8,3 +8,8 @@ out
 # impeccable review artifacts
 .impeccable/shots/
 .impeccable/review/
+
+# Playwright E2E artifacts (browser binaries ada di node_modules cache global)
+test-results/
+playwright-report/
+.playwright/
